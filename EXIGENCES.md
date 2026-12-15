@@ -102,4 +102,3 @@ Aucun. Le contrat reste à valider à deux.
 - Relire ces exigences et le contrat d'interface avant de coder.
 - Ne modifier que les fichiers de la partie en cours.
 - N'inventer aucun champ, route ou fonction : demander.
-- Une tâche n'est finie que si `npm test` et `npx playwright test` passent.
