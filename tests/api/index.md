@@ -1,0 +1,12 @@
+# tests/api/
+
+**Responsables :** Eric pour `/api/presences`, Kandyss pour le reste. Avec une base PostgreSQL de test.
+
+## Cas à couvrir
+- Non connecté et mauvais rôle refusés partout (EF-02, EF-03).
+- Étudiant non inscrit : 403 (EF-43).
+- Formateur non propriétaire ou d'une autre école : refus (EF-32, EF-44).
+- Mot de passe temporaire : le reste de l'application est bloqué jusqu'au changement (EF-60).
+- Trop d'essais (EF-23), délai de 3 minutes dépassé (EF-24), signature vide ou trop lourde (EF-27, EQ-11).
+- Deux signatures simultanées : une seule présence (EF-26).
+- Retrait, puis resignature, avec les traces (EF-45).

@@ -1,0 +1,105 @@
+# Emargeo : exigences fonctionnelles
+
+Tout changement passe par une Pull Request approuvée par l'équipe.
+
+Rendu : jeudi 17 décembre 2026, 13 h.
+
+## Contexte
+Un centre regroupe plusieurs écoles (Paris, Lyon, Lille...). On y enseigne des matières (français, anglais, mathématiques...). Une classe suit plusieurs matières, avec un formateur différent selon la matière. Une **séance** est un cours d'une matière, pour une classe, à une date et une heure données.
+
+Vocabulaire : « séance » = le cours ; « connexion » = l'identification d'un utilisateur. Dans le code, la séance s'appelle `Session`.
+
+## Stack
+Next.js (App Router) et TypeScript, Tailwind CSS et shadcn/ui, PostgreSQL et Prisma, Auth.js, SSE, `qrcode`, `@yudiel/react-qr-scanner`, `react-signature-canvas`, Vitest et Playwright, Docker Compose (services `app` et `db`), GitHub Actions.
+
+## Répartition
+- **Kandyss** : schéma Prisma, côté formateur (séances, classes, inscriptions, comptes étudiants, QR rotatif, code à 6 chiffres, fermeture, suivi en direct, retrait d'une présence, export CSV), `lib/qr-token.ts` et `lib/session-code.ts`, tests Vitest de ces parties.
+- **Eric** : connexion et rôles (Auth.js), écrans du super admin (écoles, formateurs, étudiants, matières), changement du mot de passe temporaire, génération des identifiants et hachage, Docker, CI, côté étudiant complet (écrans, scan, saisie du code, signature, historique), routes `/api/presences/code` et `/api/presences`, tests Playwright, mise en ligne.
+- **Ordre** : Kandyss livre le schéma mardi matin, puis Eric branche l'authentification dessus. Eric utilise de fausses versions de `verifyToken` et `verifyCode` jusqu'à la livraison des vraies.
+
+## Écoles
+- **EF-30** Le centre a plusieurs écoles.
+- **EF-31** Chaque classe et chaque séance appartiennent à une école. Un formateur ou un étudiant est rattaché à une seule école ; le super admin à aucune.
+- **EF-32** Un formateur ne voit que les classes et les étudiants de son école.
+
+## Comptes et rôles (Eric)
+- **EF-01** Un utilisateur a un rôle : SUPER_ADMIN, FORMATEUR ou ETUDIANT.
+- **EF-02** Sans connexion, aucune page ni route métier n'est accessible.
+- **EF-03** Un étudiant n'accède pas aux fonctions formateur, et inversement.
+- **EF-51** Le super admin crée, modifie et rattache les formateurs à une école. Le formateur ne choisit pas son école.
+- **EF-54** Le super admin voit toutes les écoles. Il ne signe pas et ne crée pas de séance.
+- **EF-56** Le super admin gère la liste des matières (français, anglais, mathématiques...).
+
+## Formateur (Kandyss)
+- **EF-10** Le formateur crée une séance avec un titre, une matière, une classe de son école, un début et une fin.
+- **EF-11** Il affiche le QR code de la séance. Le jeton change toutes les 10 s et expire au bout de 90 s.
+- **EF-12** Il n'y a pas d'appel manuel. Un code à 6 chiffres s'affiche en même temps que le QR code. Ce code change toutes les 60 s (10 s de tolérance).
+- **EF-13** La liste des présences se met à jour en direct (SSE).
+- **EF-14** Il ferme les signatures. Ensuite, plus aucune présence n'est enregistrée pour la séance.
+- **EF-15** Il exporte les présences en CSV.
+- **EF-52** Un formateur reste dans une seule école, mais enseigne à plusieurs classes et plusieurs matières.
+- **EF-53** Une classe peut avoir plusieurs formateurs (un par matière). Chaque séance appartient à une classe.
+- **EF-57** Tout formateur d'une école crée des classes dans son école et y inscrit des étudiants de son école.
+
+## Présences (Kandyss pour les règles, Eric pour l'API de signature)
+- **EF-55** On peut signer à partir du début de la séance et jusqu'à 15 minutes après, ou jusqu'à la fermeture par le formateur si elle arrive avant. Au-delà, la signature est refusée et l'étudiant est absent. Aucun statut « en retard » n'existe.
+- **EF-58** Scanner le QR code, saisir le bon code et signer prouve la présence : l'application crée alors une présence. Il n'existe ni statut ni marquage manuel.
+- **EF-59** Un inscrit à la classe sans présence est absent. Aucune ligne n'est créée pour les absents.
+
+## Étudiant (écrans et API : Eric)
+- **EF-20** L'étudiant scanne le QR code et arrive sur la page de saisie du code.
+- **EF-21** Bon code : l'écran devient vert, puis la page de signature s'affiche.
+- **EF-22** Mauvais code : une animation originale de refus s'affiche (thème à choisir avec Eric) avec le message « Ce code n'est pas le bon. Vérifie au tableau, ou va voir ton formateur. »
+- **EF-23** Au-delà de 5 essais par minute, les essais sont refusés.
+- **EF-24** Après un code accepté, l'étudiant a 3 min pour signer.
+- **EF-25** Il signe au doigt. L'heure enregistrée est celle du serveur.
+- **EF-26** Une seule signature par étudiant et par séance.
+- **EF-27** Une signature vide est refusée.
+- **EF-28** Il consulte l'historique de ses présences et absences.
+- **EF-29** QR expiré, signatures fermées, trop tard ou déjà signé : un message clair l'explique.
+
+## Qualité et livraison
+- **EQ-01** Les écrans étudiants sont utilisables sur téléphone, avec de gros boutons et peu de saisie.
+- **EQ-02** `docker compose up` lance l'application et la base.
+- **EQ-03** Vitest couvre les règles métier et l'API ; Playwright couvre le parcours complet.
+- **EQ-04** La CI GitHub Actions lance les tests sur chaque Pull Request.
+- **EQ-05** Une branche par fonctionnalité, une Pull Request relue par l'autre membre.
+- **EQ-06** L'application ne garde aucun état nécessaire en mémoire, pour pouvoir lancer plusieurs instances (y compris la limite d'essais, stockée en base).
+- **EQ-07** Les listes sont filtrées par école et les colonnes de recherche sont indexées.
+- **EQ-08** Mise en ligne (bonus) : application sur Render, base sur Neon, offres gratuites.
+- **EQ-09** Le jeton et le code sont calculés par signature (HMAC avec un secret en variable d'environnement), sans stockage : n'importe quelle instance les vérifie.
+- **EQ-10** Les heures sont stockées en UTC et affichées en Europe/Paris.
+- **EQ-11** La taille de l'image de signature est limitée.
+
+## Décisions prises
+1. **Connexion** par identifiant `prenom.nom` et mot de passe (haché, jamais stocké en clair).
+2. **Inscription** : un étudiant ne signe que les séances de ses classes.
+3. **Propriété** : une séance appartient au formateur qui l'a créée.
+4. **Retrait** : le formateur peut retirer une signature.
+5. **Comptes** : comptes de démonstration au lancement, création d'un compte en direct pendant la démo, import CSV si le temps le permet.
+6. **E-mail** : conservé dans le profil (unique), mais non utilisé pour se connecter.
+7. **Retard** : au-delà de 15 minutes après le début, c'est une absence. Pas de statut « en retard ».
+
+## Exigences issues des décisions
+- **EF-40** Identifiant unique de la forme `prenom.nom` (accents retirés, minuscules). En cas d'homonyme, ajouter un numéro (`marie.dupont2`).
+- **EF-41** Mot de passe haché (bcrypt ou argon2). Connexion longue (cookie de longue durée).
+- **EF-42** Le formateur inscrit des étudiants de son école dans une classe.
+- **EF-43** Un étudiant non inscrit à la classe de la séance est refusé (403) au scan, au code et à la signature.
+- **EF-44** Seul le formateur propriétaire voit, ferme, exporte et modifie sa séance.
+- **EF-45** Le formateur retire une signature avec un motif obligatoire. Le retrait est tracé (qui, quand, pourquoi) et l'étudiant peut resigner tant que les signatures sont ouvertes.
+- **EF-47** Au lancement de Docker, un jeu de données de démonstration crée 1 centre, 2 écoles, des matières, des formateurs, des classes, des étudiants, des inscriptions et des séances.
+- **EF-48** Le formateur crée un compte étudiant depuis un formulaire (nom, prénom, e-mail). L'identifiant `prenom.nom` est généré, un mot de passe temporaire est affiché une seule fois, et l'étudiant est rattaché à l'école du formateur.
+- **EF-49** Il n'existe pas d'inscription libre : seuls un formateur ou le super admin créent des comptes étudiants.
+- **EF-60** Un utilisateur qui a un mot de passe temporaire doit le changer à sa première connexion, avant d'accéder au reste de l'application.
+- **EF-61** Le super admin crée des comptes étudiants depuis un écran dédié, en choisissant l'école de l'étudiant.
+- **EF-50** (optionnel) Import CSV d'étudiants par le formateur.
+
+## Points encore ouverts
+Aucun. Le contrat reste à valider à deux.
+
+## Règles pour l'IA
+- Une seule tâche à la fois, uniquement celle demandée.
+- Relire ces exigences et le contrat d'interface avant de coder.
+- Ne modifier que les fichiers de la partie en cours.
+- N'inventer aucun champ, route ou fonction : demander.
+- Une tâche n'est finie que si `npm test` et `npx playwright test` passent.
