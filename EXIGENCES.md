@@ -14,7 +14,7 @@ Next.js (App Router) et TypeScript, Tailwind CSS et shadcn/ui, PostgreSQL et Pri
 
 ## Répartition
 - **Kandyss** : schéma Prisma, côté formateur (séances, classes, inscriptions, comptes étudiants, QR rotatif, code à 6 chiffres, fermeture, suivi en direct, retrait d'une présence, export CSV), `lib/qr-token.ts` et `lib/session-code.ts`, tests Vitest de ces parties.
-- **Eric** : connexion et rôles (Auth.js), écrans du super admin (écoles, formateurs, matières), Docker, CI, côté étudiant complet (écrans, scan, saisie du code, signature, historique), routes `/api/presences/code` et `/api/presences`, tests Playwright, mise en ligne.
+- **Eric** : connexion et rôles (Auth.js), écrans du super admin (écoles, formateurs, étudiants, matières), changement du mot de passe temporaire, génération des identifiants et hachage, Docker, CI, côté étudiant complet (écrans, scan, saisie du code, signature, historique), routes `/api/presences/code` et `/api/presences`, tests Playwright, mise en ligne.
 - **Ordre** : Kandyss livre le schéma mardi matin, puis Eric branche l'authentification dessus. Eric utilise de fausses versions de `verifyToken` et `verifyCode` jusqu'à la livraison des vraies.
 
 ## Écoles
@@ -33,7 +33,7 @@ Next.js (App Router) et TypeScript, Tailwind CSS et shadcn/ui, PostgreSQL et Pri
 ## Formateur (Kandyss)
 - **EF-10** Le formateur crée une séance avec un titre, une matière, une classe de son école, un début et une fin.
 - **EF-11** Il affiche le QR code de la séance. Le jeton change toutes les 10 s et expire au bout de 90 s.
-- **EF-12** Après l'appel, il affiche un code à 6 chiffres, qui change toutes les 60 s (10 s de tolérance).
+- **EF-12** Il n'y a pas d'appel manuel. Un code à 6 chiffres s'affiche en même temps que le QR code. Ce code change toutes les 60 s (10 s de tolérance).
 - **EF-13** La liste des présences se met à jour en direct (SSE).
 - **EF-14** Il ferme les signatures. Ensuite, plus aucune présence n'est enregistrée pour la séance.
 - **EF-15** Il exporte les présences en CSV.
@@ -90,6 +90,8 @@ Next.js (App Router) et TypeScript, Tailwind CSS et shadcn/ui, PostgreSQL et Pri
 - **EF-47** Au lancement de Docker, un jeu de données de démonstration crée 1 centre, 2 écoles, des matières, des formateurs, des classes, des étudiants, des inscriptions et des séances.
 - **EF-48** Le formateur crée un compte étudiant depuis un formulaire (nom, prénom, e-mail). L'identifiant `prenom.nom` est généré, un mot de passe temporaire est affiché une seule fois, et l'étudiant est rattaché à l'école du formateur.
 - **EF-49** Il n'existe pas d'inscription libre : seuls un formateur ou le super admin créent des comptes étudiants.
+- **EF-60** Un utilisateur qui a un mot de passe temporaire doit le changer à sa première connexion, avant d'accéder au reste de l'application.
+- **EF-61** Le super admin crée des comptes étudiants depuis un écran dédié, en choisissant l'école de l'étudiant.
 - **EF-50** (optionnel) Import CSV d'étudiants par le formateur.
 
 ## Points encore ouverts
@@ -100,4 +102,3 @@ Aucun. Le contrat reste à valider à deux.
 - Relire ces exigences et le contrat d'interface avant de coder.
 - Ne modifier que les fichiers de la partie en cours.
 - N'inventer aucun champ, route ou fonction : demander.
-- Une tâche n'est finie que si `npm test` et `npx playwright test` passent.
