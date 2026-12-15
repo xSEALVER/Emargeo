@@ -1,0 +1,156 @@
+// Emargeo : schéma de base de données (brouillon, à valider à deux)
+// Réf. exigences : EF-10 à EF-50, EQ-06, EQ-07
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  SUPER_ADMIN
+  FORMATEUR
+  ETUDIANT
+}
+
+enum PresenceAction {
+  SIGNE
+  RETIRE
+  RESIGNE
+}
+
+// Une école du centre (Paris, Lyon, Lille...) : EF-30 à EF-32
+model Ecole {
+  id        String    @id @default(cuid())
+  name      String    @unique
+  createdAt DateTime  @default(now())
+  users     User[]
+  classes   Classe[]
+  sessions  Session[]
+}
+
+// Formateurs et étudiants : EF-01, EF-40, EF-41
+model User {
+  id                 String   @id @default(cuid())
+  username           String   @unique // prenom.nom, EF-40
+  email              String   @unique // conservé, non utilisé pour la connexion
+  name               String
+  role               Role
+  passwordHash       String
+  mustChangePassword Boolean  @default(false) // mot de passe temporaire, EF-48
+  ecoleId          String?  // vide pour un SUPER_ADMIN
+  ecole            Ecole? @relation(fields: [ecoleId], references: [id])
+  createdAt          DateTime @default(now())
+
+  sessionsCreated Session[]     @relation("SessionFormateur")
+  inscriptions    Inscription[]
+  presences       Presence[]    @relation("PresenceStudent")
+  attempts        CodeAttempt[]
+
+  @@index([ecoleId, role])
+}
+
+// Une classe d'une école (ex. 3e B), suivie par plusieurs formateurs : EF-53, EF-57
+model Classe {
+  id          String        @id @default(cuid())
+  name        String
+  ecoleId   String
+  ecole     Ecole       @relation(fields: [ecoleId], references: [id])
+  createdAt   DateTime      @default(now())
+  inscriptions Inscription[]
+  sessions    Session[]
+
+  @@unique([ecoleId, name])
+}
+
+// Une matière enseignée (Français, Anglais, Mathématiques...) : EF-56
+model Matiere {
+  id       String    @id @default(cuid())
+  name     String    @unique
+  sessions Session[]
+}
+
+// Une séance de cours, propriété du formateur qui l'a créée : EF-10, EF-44
+model Session {
+  id                String    @id @default(cuid())
+  title             String
+  startsAt          DateTime // UTC, affichée en Europe/Paris
+  endsAt            DateTime
+  signaturesClosedAt DateTime? // vide = signatures ouvertes, EF-14
+  matiereId         String
+  matiere           Matiere   @relation(fields: [matiereId], references: [id])
+  classeId          String
+  classe            Classe    @relation(fields: [classeId], references: [id])
+  ecoleId         String
+  ecole           Ecole   @relation(fields: [ecoleId], references: [id])
+  formateurId       String
+  formateur         User      @relation("SessionFormateur", fields: [formateurId], references: [id])
+  createdAt         DateTime  @default(now())
+
+  presences    Presence[]
+  attempts     CodeAttempt[]
+  logs         PresenceLog[]
+
+  @@index([ecoleId, startsAt])
+  @@index([formateurId, startsAt])
+  @@index([classeId, startsAt])
+}
+
+// Qui est dans quelle classe, donc qui peut signer ses sessions : EF-42, EF-43
+model Inscription {
+  classeId  String
+  studentId String
+  classe    Classe @relation(fields: [classeId], references: [id], onDelete: Cascade)
+  student   User   @relation(fields: [studentId], references: [id], onDelete: Cascade)
+
+  @@id([classeId, studentId])
+  @@index([studentId])
+}
+
+// Une ligne = l'étudiant était là (scan + bon code + signature). Plus de 15 min après le début = refus, donc absent (EF-55).
+// Une présence par étudiant et par session : EF-25, EF-26
+// Un absent n'a pas de ligne : c'est un inscrit de la classe sans Presence.
+model Presence {
+  id            String         @id @default(cuid())
+  sessionId     String
+  studentId     String
+  signature     String?        // image (data URL), limitée en taille, EQ-11
+  signedAt      DateTime       @default(now()) // heure serveur, EF-25
+  removedAt     DateTime?      // retrait par le formateur, EF-45
+  removedReason String?
+  session       Session        @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+  student       User           @relation("PresenceStudent", fields: [studentId], references: [id], onDelete: Cascade)
+
+  @@unique([sessionId, studentId])
+  @@index([studentId, signedAt])
+}
+
+// Historique de tout ce qui change une présence : qui, quand, pourquoi (EF-45)
+model PresenceLog {
+  id        String         @id @default(cuid())
+  sessionId String
+  studentId String
+  action    PresenceAction
+  actorId   String         // l'étudiant ou le formateur à l'origine
+  reason    String?
+  at        DateTime       @default(now())
+  session   Session        @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+
+  @@index([sessionId, at])
+}
+
+// Essais de code (limite de 3 par minute, stockée en base) : EF-23, EQ-06
+model CodeAttempt {
+  id        String   @id @default(cuid())
+  sessionId String
+  studentId String
+  success   Boolean
+  at        DateTime @default(now())
+  session   Session  @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+  student   User     @relation(fields: [studentId], references: [id], onDelete: Cascade)
+
+  @@index([studentId, sessionId, at])
+}
