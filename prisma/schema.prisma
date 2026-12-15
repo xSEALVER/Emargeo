@@ -110,7 +110,7 @@ model Inscription {
   @@index([studentId])
 }
 
-// Une ligne = l'étudiant était là (scan + bon code + signature). Plus de 15 min après le début = refus, donc absent (EF-55).
+// Une ligne = élève marqué présent à l'appel, puis signature valide (scan + bon code + signature). Plus de 15 min après le début = refus, donc absent (EF-55).
 // Une présence par étudiant et par session : EF-25, EF-26
 // Un absent n'a pas de ligne : c'est un inscrit de la classe sans Presence.
 model Presence {

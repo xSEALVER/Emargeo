@@ -3,8 +3,9 @@
 **Responsable :** Kandyss (Eric pour ce qu'il écrit dans `lib/`). Sans base de données.
 
 ## Cas à couvrir
-- Jeton : valable avant 90 s, refusé après, refusé s'il est modifié ou vient d'une autre séance (EF-11).
-- Code : accepté pendant 60 s et 10 s de tolérance, refusé ensuite (EF-12).
+- Jeton : identique et accepté pendant toute la période de signature de la séance; refusé après fermeture, hors de cette période, s'il est modifié ou vient d'une autre séance (EF-11).
+- Code : accepté pendant sa période de 35 s et les 10 s de tolérance, refusé ensuite (EF-12).
 - Signatures : avant le début, juste avant et juste après 15 minutes, après fermeture (EF-55).
+- Présences : un élève marqué absent à l'appel ne peut pas signer ni devenir présent; un élève marqué présent peut signer (EF-58).
 - Absents : séance à venir, ouverte, terminée, présence retirée (EF-59).
 - Identifiants : accents, majuscules, homonymes (EF-40).

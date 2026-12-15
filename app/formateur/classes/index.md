@@ -9,4 +9,4 @@
 
 ## Règles
 - L'étudiant et la classe doivent être tous deux dans l'école du formateur.
-- Le nom d'une classe est unique dans son école.
+- Le nom d'une classe sera unique dans son école. (Pas possible d'avoir Anglais 3 fois dans la même école. MAIS acceptable si tu le trouves dans une autre ville).

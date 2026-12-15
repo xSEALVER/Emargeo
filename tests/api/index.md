@@ -5,6 +5,7 @@
 ## Cas à couvrir
 - Non connecté et mauvais rôle refusés partout (EF-02, EF-03).
 - Étudiant non inscrit : 403 (EF-43).
+- Élève marqué absent à l'appel : signature refusée et statut inchangé; élève marqué présent : signature permise (EF-58).
 - Formateur non propriétaire ou d'une autre école : refus (EF-32, EF-44).
 - Mot de passe temporaire : le reste de l'application est bloqué jusqu'au changement (EF-60).
 - Trop d'essais (EF-23), délai de 3 minutes dépassé (EF-24), signature vide ou trop lourde (EF-27, EQ-11).

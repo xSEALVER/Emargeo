@@ -32,8 +32,8 @@ Next.js (App Router) et TypeScript, Tailwind CSS et shadcn/ui, PostgreSQL et Pri
 
 ## Formateur (Kandyss)
 - **EF-10** Le formateur crée une séance avec un titre, une matière, une classe de son école, un début et une fin.
-- **EF-11** Il affiche le QR code de la séance. Le jeton change toutes les 10 s et expire au bout de 90 s.
-- **EF-12** Il n'y a pas d'appel manuel. Un code à 6 chiffres s'affiche en même temps que le QR code. Ce code change toutes les 60 s (10 s de tolérance).
+- **EF-11** Après l'appel, il affiche le QR code de la séance. Le jeton reste identique pendant toute la séance et n'est valable que pour cette séance lorsque les signatures sont ouvertes.
+- **EF-12** Après avoir marqué chaque élève présent ou absent, le formateur affiche un code à 6 chiffres avec le QR code. Le code change toutes les 35 s (10 s de tolérance).
 - **EF-13** La liste des présences se met à jour en direct (SSE).
 - **EF-14** Il ferme les signatures. Ensuite, plus aucune présence n'est enregistrée pour la séance.
 - **EF-15** Il exporte les présences en CSV.
@@ -43,8 +43,8 @@ Next.js (App Router) et TypeScript, Tailwind CSS et shadcn/ui, PostgreSQL et Pri
 
 ## Présences (Kandyss pour les règles, Eric pour l'API de signature)
 - **EF-55** On peut signer à partir du début de la séance et jusqu'à 15 minutes après, ou jusqu'à la fermeture par le formateur si elle arrive avant. Au-delà, la signature est refusée et l'étudiant est absent. Aucun statut « en retard » n'existe.
-- **EF-58** Scanner le QR code, saisir le bon code et signer prouve la présence : l'application crée alors une présence. Il n'existe ni statut ni marquage manuel.
-- **EF-59** Un inscrit à la classe sans présence est absent. Aucune ligne n'est créée pour les absents.
+- **EF-58** Avant d'afficher le QR code et le code, le formateur marque chaque élève présent ou absent. Seuls les élèves marqués présents peuvent scanner, saisir le bon code et signer. Un élève marqué absent reste absent : sa signature ne peut pas changer son statut.
+- **EF-59** Un inscrit à la classe sans présence est absent. Aucune ligne n'est créée pour les absents, y compris ceux marqués absents lors de l'appel.
 
 ## Étudiant (écrans et API : Eric)
 - **EF-20** L'étudiant scanne le QR code et arrive sur la page de saisie du code.
@@ -56,7 +56,7 @@ Next.js (App Router) et TypeScript, Tailwind CSS et shadcn/ui, PostgreSQL et Pri
 - **EF-26** Une seule signature par étudiant et par séance.
 - **EF-27** Une signature vide est refusée.
 - **EF-28** Il consulte l'historique de ses présences et absences.
-- **EF-29** QR expiré, signatures fermées, trop tard ou déjà signé : un message clair l'explique.
+- **EF-29** QR invalide ou d'une autre séance, signatures fermées, trop tard ou déjà signé : un message clair l'explique.
 
 ## Qualité et livraison
 - **EQ-01** Les écrans étudiants sont utilisables sur téléphone, avec de gros boutons et peu de saisie.
