@@ -5,8 +5,8 @@ Règles métier pures : ni base, ni réseau, ni horloge (l'heure est un paramèt
 | Règle | Exigence |
 |---|---|
 | Signatures ouvertes : du début jusqu'à 15 minutes après, ou jusqu'à la fermeture si elle arrive avant | EF-14, EF-55 |
-| Présent : une ligne `Presence` non retirée | EF-45, EF-58 |
-| Absent : inscrit, sans présence, une fois les signatures terminées | EF-59 |
+| Présent : une ligne `Presence` non retirée, créée seulement pour un élève marqué présent à l'appel | EF-45, EF-58 |
+| Absent : inscrit, sans présence, une fois les signatures terminées; un élève marqué absent ne peut pas signer pour changer ce statut | EF-58, EF-59 |
 | Au plus 5 essais par minute | EF-23 |
 | 3 minutes pour signer après un code accepté | EF-24 |
 

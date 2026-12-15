@@ -7,13 +7,14 @@ L'écran projeté et le pilotage d'une séance. **Responsable :** Kandyss. **Exi
 - `actions.ts` : fermer les signatures, retirer une présence.
 
 ## Déroulé
-1. Le QR code et le code à 6 chiffres sont affichés ensemble, sans appel manuel (EF-12).
-2. Le QR code change toutes les 10 s (EF-11), le code toutes les 60 s (EF-12).
-3. La liste se met à jour par SSE (EF-13), via [app/api/sessions/](../../../api/sessions/index.md).
-4. Le formateur ferme les signatures (EF-14) et exporte le CSV (EF-15).
+1. Avant d'ouvrir les signatures, le formateur marque chaque élève présent ou absent et valide l'appel (EF-58).
+2. Après validation de l'appel, le QR code de la séance et le code à 6 chiffres sont affichés ensemble.
+3. Le QR code reste identique pendant toute la séance (EF-11). Le code change toutes les 35 s (EF-12).
+4. Seuls les élèves marqués présents à l'appel peuvent scanner, saisir le bon code et signer. Un élève marqué absent reste absent, même s'il reçoit le QR code et le code. La liste se met à jour par SSE (EF-13), via [app/api/sessions/](../../../api/sessions/index.md).
+5. Le formateur ferme les signatures (EF-14) et exporte le CSV (EF-15).
 
 ## Règles
 - Le secret HMAC ne quitte jamais le serveur : le navigateur reçoit un jeton et un code déjà calculés.
 - Le motif est obligatoire pour retirer une présence, et le retrait est tracé (EF-45).
-- Aucun bouton « marquer présent » (EF-58).
+- L'appel initial permet au formateur de marquer chaque élève présent ou absent avant l'affichage du QR code et du code.
 - L'écran est projeté : ne pas y afficher les signatures ni les e-mails.

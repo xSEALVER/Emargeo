@@ -16,8 +16,8 @@ Tout ce qui n'est pas de l'affichage.
 | `csv.ts` (proposé) | Écriture du CSV (EF-15) | Kandyss |
 
 ## Jeton et code
-- Calculés par HMAC à partir de la séance, de la période de temps et d'un secret d'environnement. Rien n'est stocké (EQ-09).
-- Jeton : nouveau toutes les 10 s, valable 90 s. Code : nouveau toutes les 60 s, 10 s de tolérance.
+- Calculés par HMAC à partir de la séance et d'un secret d'environnement. Le jeton est stable pendant la séance; le code dépend aussi de la période de 35 s. Rien n'est stocké (EQ-09).
+- Jeton : valable pendant toute la période où les signatures sont ouvertes pour cette séance, et uniquement pour celle-ci. Code : nouveau toutes les 35 s, avec 10 s de tolérance.
 - Le calcul du jeton et celui du code doivent être distincts, pour que l'un ne révèle pas l'autre.
 - Comparaison à temps constant.
 - L'heure est un paramètre, pour tester sans attendre.
