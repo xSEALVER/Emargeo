@@ -1,7 +1,6 @@
 # Emargeo : exigences fonctionnelles
 
-**Statut : brouillon, à valider par Eric et Kandyss.**
-Une fois validé, ce document s'applique à la lettre. Tout changement passe par une Pull Request approuvée par l'équipe.
+Tout changement passe par une Pull Request approuvée par l'équipe.
 
 Rendu : jeudi 17 décembre 2026, 13 h.
 
@@ -14,7 +13,7 @@ Vocabulaire : « séance » = le cours ; « connexion » = l'identification d'un
 Next.js (App Router) et TypeScript, Tailwind CSS et shadcn/ui, PostgreSQL et Prisma, Auth.js, SSE, `qrcode`, `@yudiel/react-qr-scanner`, `react-signature-canvas`, Vitest et Playwright, Docker Compose (services `app` et `db`), GitHub Actions.
 
 ## Répartition
-- **Kandyss** : schéma Prisma, côté formateur (séances, classes, inscriptions, comptes étudiants, QR rotatif, code à 6 chiffres, fermeture, suivi en direct, retrait et marquage manuel, export CSV), `lib/qr-token.ts` et `lib/session-code.ts`, tests Vitest de ces parties.
+- **Kandyss** : schéma Prisma, côté formateur (séances, classes, inscriptions, comptes étudiants, QR rotatif, code à 6 chiffres, fermeture, suivi en direct, retrait d'une présence, export CSV), `lib/qr-token.ts` et `lib/session-code.ts`, tests Vitest de ces parties.
 - **Eric** : connexion et rôles (Auth.js), écrans du super admin (écoles, formateurs, matières), Docker, CI, côté étudiant complet (écrans, scan, saisie du code, signature, historique), routes `/api/presences/code` et `/api/presences`, tests Playwright, mise en ligne.
 - **Ordre** : Kandyss livre le schéma mardi matin, puis Eric branche l'authentification dessus. Eric utilise de fausses versions de `verifyToken` et `verifyCode` jusqu'à la livraison des vraies.
 
@@ -44,7 +43,7 @@ Next.js (App Router) et TypeScript, Tailwind CSS et shadcn/ui, PostgreSQL et Pri
 
 ## Présences (Kandyss pour les règles, Eric pour l'API de signature)
 - **EF-55** On peut signer à partir du début de la séance et jusqu'à 15 minutes après, ou jusqu'à la fermeture par le formateur si elle arrive avant. Au-delà, la signature est refusée et l'étudiant est absent. Aucun statut « en retard » n'existe.
-- **EF-58** Statuts d'une présence : PRESENT (a signé, ou marqué à la main) et JUSTIFIE (absence justifiée, saisie par le formateur avec un motif).
+- **EF-58** Scanner le QR code, saisir le bon code et signer prouve la présence : l'application crée alors une présence. Il n'existe ni statut ni marquage manuel.
 - **EF-59** Un inscrit à la classe sans présence est absent. Aucune ligne n'est créée pour les absents.
 
 ## Étudiant (écrans et API : Eric)
@@ -88,7 +87,6 @@ Next.js (App Router) et TypeScript, Tailwind CSS et shadcn/ui, PostgreSQL et Pri
 - **EF-43** Un étudiant non inscrit à la classe de la séance est refusé (403) au scan, au code et à la signature.
 - **EF-44** Seul le formateur propriétaire voit, ferme, exporte et modifie sa séance.
 - **EF-45** Le formateur retire une signature avec un motif obligatoire. Le retrait est tracé (qui, quand, pourquoi) et l'étudiant peut resigner tant que les signatures sont ouvertes.
-- **EF-46** Le formateur peut marquer un inscrit présent à la main, avec un motif (panne de téléphone, de Wi-Fi).
 - **EF-47** Au lancement de Docker, un jeu de données de démonstration crée 1 centre, 2 écoles, des matières, des formateurs, des classes, des étudiants, des inscriptions et des séances.
 - **EF-48** Le formateur crée un compte étudiant depuis un formulaire (nom, prénom, e-mail). L'identifiant `prenom.nom` est généré, un mot de passe temporaire est affiché une seule fois, et l'étudiant est rattaché à l'école du formateur.
 - **EF-49** Il n'existe pas d'inscription libre : seuls un formateur ou le super admin créent des comptes étudiants.
