@@ -1,6 +1,6 @@
 # app/formateur/
 
-Espace du formateur. **Responsable :** Kandyss. **Exigences :** EF-10 à EF-15, EF-32, EF-42, EF-44, EF-45, EF-48, EF-52, EF-57.
+Espace du formateur. **Responsable :** Kandyss. **Exigences :** EF-10 à EF-15, EF-32, EF-42, EF-44, EF-45, EF-48, EF-52, EF-57, EF-68.
 
 | Dossier | Écran |
 |---|---|
