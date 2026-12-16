@@ -1,15 +1,24 @@
 "use client";
 
 // Les 6 cases du code sous le QR code (EF-12).
-// Vides pendant l'appel ; remplies après un clic sur « Afficher le code ».
-// Le code arrive par le flux SSE ; l'écran le cache tant que le bouton n'a pas été cliqué.
+// Vides pendant l'appel ; remplies après un clic sur « Afficher le code », qui termine l'appel.
+// Le code arrive par le flux SSE ; l'écran le cache tant que `affiche` est faux.
 import { useEffect, useState } from "react";
 import { Button } from "@/components/ui/button";
 
 type Code = { code: string; expireLe: string };
 
-export function CodeProjete({ sessionId, appelTermine }: { sessionId: string; appelTermine: boolean }) {
-  const [affiche, setAffiche] = useState(false);
+export function CodeProjete({
+  sessionId,
+  affiche,
+  peutAfficher,
+  onAfficher,
+}: {
+  sessionId: string;
+  affiche: boolean;
+  peutAfficher: boolean;
+  onAfficher: () => void;
+}) {
   const [code, setCode] = useState<Code | null>(null);
   const [maintenant, setMaintenant] = useState(0);
 
@@ -52,7 +61,7 @@ export function CodeProjete({ sessionId, appelTermine }: { sessionId: string; ap
           <p className="font-mono text-lg text-muted-foreground tabular-nums">Nouveau code dans {secondes} s</p>
         </div>
       ) : (
-        <Button size="lg" className="h-12 px-6 text-lg" disabled={!appelTermine} onClick={() => setAffiche(true)}>
+        <Button size="lg" className="h-12 px-6 text-lg" disabled={!peutAfficher} onClick={onAfficher}>
           Afficher le code
         </Button>
       )}

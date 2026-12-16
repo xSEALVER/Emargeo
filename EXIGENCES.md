@@ -33,7 +33,7 @@ Next.js (App Router) et TypeScript, Tailwind CSS et shadcn/ui, PostgreSQL et Pri
 ## Formateur (Kandyss)
 - **EF-10** Le formateur crée une séance avec un titre, une matière, une classe de son école, un début et une fin.
 - **EF-11** Dès l'ouverture de la séance, il projette le QR code de la séance, pendant qu'il fait l'appel. Le jeton reste identique pendant toute la séance et n'est valable que pour cette séance lorsque les signatures sont ouvertes.
-- **EF-12** Sous le QR code, 6 cases restent vides pendant l'appel. Quand chaque élève est marqué présent ou absent, le formateur clique sur « Afficher le code » : le code à 6 chiffres apparaît dans les cases. Le code change toutes les 35 s (10 s de tolérance).
+- **EF-12** Sous le QR code, 6 cases restent vides pendant l'appel. Quand il a fini l'appel, le formateur clique sur « Afficher le code » : les élèves qu'il n'a pas glissés sont enregistrés absents, et le code à 6 chiffres apparaît dans les cases. Le code change toutes les 35 s (10 s de tolérance).
 - **EF-13** La liste des présences se met à jour en direct (SSE).
 - **EF-14** Il ferme les signatures. Ensuite, plus aucune présence n'est enregistrée pour la séance.
 - **EF-15** Il exporte les présences en CSV.

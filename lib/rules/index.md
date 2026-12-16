@@ -10,6 +10,8 @@ Règles métier pures : ni base, ni réseau, ni horloge (l'heure est un paramèt
 | Au plus 5 essais par minute | EF-23 |
 | 3 minutes pour signer après un code accepté | EF-24 |
 | Appréciable : présence non retirée, signature dessinée par l'étudiant pendant la séance (ni réutilisée, ni faite par le formateur) | EF-68 |
+| Appel modifiable tant que les signatures ne sont pas terminées, y compris avant le début (`appel.ts`) | EF-58, EF-63 |
+| Un élève qui a signé ne passe pas en absent sans retrait de sa signature (`appel.ts`) | EF-45, EF-58 |
 | Au plus 10 élèves inscrits par classe | EF-70 |
 | Identifiant lisible d'une séance : `formateur-classe-matiere-AAAA-MM-JJ-matin` ou `-apres-midi`, à l'heure de Paris (`id-seance.ts`) | EF-10, EF-64 |
 | Camarade d'un élève : tirage à partir de l'identifiant de la séance, stable pendant la séance, différent d'une séance à l'autre, jamais le même pour deux élèves de la séance | EF-71 |
