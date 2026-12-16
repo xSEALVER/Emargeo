@@ -46,14 +46,16 @@ page ou route (app/)  ->  service (lib/services/)  ->  base (Prisma)
 | Classes, inscriptions, comptes étudiants | `app/formateur/classes/`, `app/formateur/etudiants/`, `app/admin/etudiants/` |
 | Base de données, démonstration | `prisma/` |
 
-## Fichiers prévus à la racine (pas encore créés)
+## Fichiers à la racine
+Démarrage et commandes : voir [README.md](README.md).
+
 | Fichier | Rôle | Exigence |
 |---|---|---|
-| `Dockerfile`, `docker-compose.yml` | Services `app` et `db` | EQ-02 |
+| `Dockerfile`, `docker-compose.yml`, `docker-entrypoint.sh` | Services `app` et `db`, migrations et seed au démarrage | EQ-02 |
 | `.env.example` | Noms des variables, sans valeur secrète | EQ-09 |
-| `.gitignore` | Au minimum `.env`, `node_modules`, `.next`. À créer avant le premier `.env` | |
-| `middleware.ts` (`proxy.ts` depuis Next.js 16) | Première barrière pour les visiteurs non connectés | EF-02 |
-| `package.json`, configurations Next.js, Vitest, Playwright | Outillage | EQ-03 |
+| `package.json`, configurations Next.js, ESLint, Vitest, Playwright | Outillage | EQ-03 |
+| `components.json` | Configuration de shadcn/ui | |
+| `proxy.ts` (**à créer**, ancien `middleware.ts`) | Première barrière pour les visiteurs non connectés | EF-02 |
 
 ## Décisions prises
 - **Appel manuel avant les signatures** (EF-58) : le formateur marque chaque élève présent ou absent avant d'afficher le QR code et le code. Seuls les élèves marqués présents peuvent signer; un scan ne peut pas transformer un absent en présent. Le QR reste identique pendant la séance; le code change toutes les 35 s.
