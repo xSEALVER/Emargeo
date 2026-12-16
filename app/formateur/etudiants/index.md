@@ -1,6 +1,6 @@
 # app/formateur/etudiants/
 
-**Responsable :** Kandyss. **Exigences :** EF-32, EF-40, EF-41, EF-48, EF-50 (optionnel).
+**Responsable :** Kandyss. **Exigences :** EF-32, EF-40, EF-41, EF-48, EF-50.
 
 ## Fichiers prévus
 - `page.tsx` : étudiants de l'école.

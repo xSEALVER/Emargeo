@@ -21,5 +21,5 @@ Le cœur de l'émargement. **Responsables :** Eric pour les routes, Kandyss pour
 4. Créer la présence et sa ligne `PresenceLog` dans une même transaction.
 
 ## Règles
-- Ne jamais accepter `studentId` ni l'heure depuis le navigateur.
-- Deux envois simultanés : la contrainte unique de la base tranche, et l'erreur devient « déjà signé ».
+- Le serveur ne croit jamais le navigateur sur l'identité ni l'heure. On prend l'étudiant dans sa session de connexion et l'heure sur le serveur. Sinon, un élève pourrait signer à la place d'un autre ou changer l'heure de sa signature.
+- Si un élève envoie sa signature deux fois en même temps (double clic, par exemple), la base de données n'en garde qu'une : elle refuse d'avoir deux présences pour le même élève et la même séance. Le second envoi reçoit alors le message « déjà signé ».

@@ -3,10 +3,10 @@
 | Route | Méthode | Rôle | Responsable | Statut |
 |---|---|---|---|---|
 | `/api/auth/[...nextauth]` | GET, POST | Auth.js | Eric | imposée par Auth.js |
-| `/api/presences/code` | POST | Vérifier le code | Eric | fixée |
-| `/api/presences` | POST | Enregistrer la signature | Eric | fixée |
-| `/api/sessions/[sessionId]/live` | GET | Suivi en direct (SSE) | Kandyss | proposée |
-| `/api/sessions/[sessionId]/export` | GET | Export CSV | Kandyss | proposée |
+| `/api/presences/code` | POST | Vérifier le code | Eric
+| `/api/presences` | POST | Enregistrer la signature | Eric 
+| `/api/sessions/[sessionId]/live` | GET | Suivi en direct (SSE) | Kandyss
+| `/api/sessions/[sessionId]/export` | GET | Export CSV | Kandyss
 
 Détails : [auth/](auth/index.md), [presences/](presences/index.md), [sessions/](sessions/index.md).
 

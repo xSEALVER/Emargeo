@@ -61,6 +61,3 @@ page ou route (app/)  ->  service (lib/services/)  ->  base (Prisma)
 - **Super admin** (EF-61) : il crée aussi des comptes étudiants, dans [app/admin/etudiants/](app/admin/etudiants/index.md).
 - **Identifiants et hachage** : écrits par Eric, utilisés par les deux.
 
-## Points à trancher à deux
-1. **Limite d'essais.** EF-23 dit 5 par minute, un commentaire de `prisma/schema.prisma` dit 3. Proposition : garder 5 et corriger le commentaire.
-2. **Contrat d'interface.** À écrire et à valider avant de coder. Voir [docs/](docs/index.md).
