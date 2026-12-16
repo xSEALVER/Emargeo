@@ -134,7 +134,8 @@ Toujours la même forme :
 - Enregistré dans la table `Appel`, une ligne par élève et par séance. Pas de ligne : `APPEL_NON_FAIT`. `present` à faux : `ELEVE_ABSENT`.
 - Chaque glissement d'interrupteur enregistre tout de suite la ligne (Server Action), sans bouton « valider l'appel ». Interrupteur à droite : `present` vrai ; ramené à gauche : `present` faux. Jamais touché : pas de ligne.
 - Le QR code est projeté pendant l'appel : un élève peut déjà scanner et arriver sur la page du code, mais il ne connaît pas encore le code. S'il en tape un avant d'être marqué, il reçoit `APPEL_NON_FAIT` (« Attends que ton formateur te marque présent. »).
-- « Afficher le code » n'est actif que quand chaque élève a été marqué présent ou absent. Il ne change rien en base : le flux SSE envoie le code dès le début, et c'est l'écran qui le cache dans les cases vides tant que le bouton n'a pas été cliqué. Après un rechargement de la page, le bouton est à recliquer.
+- « Afficher le code » termine l'appel : les élèves pas encore marqués sont enregistrés absents (`present` à faux). Il est actif dès qu'au moins un élève est présent. Le flux SSE envoie le code dès le début ; c'est l'écran qui le cache dans les cases vides avant le clic. Après un rechargement, si chaque élève a une ligne `Appel`, le code s'affiche directement.
+- Un élève marqué absent par la fin de l'appel, puis arrivé dans les 15 minutes, est glissé à droite par le formateur et peut signer (EF-63).
 - Le formateur peut corriger l'appel tant que les signatures sont ouvertes. Un élève arrivé dans les 15 minutes signe une fois marqué présent (EF-63).
 - **Proposé :** pour passer à « absent » un élève qui a déjà signé, le formateur retire d'abord sa signature, avec un motif (EF-45). Sinon l'appel et la signature se contrediraient.
 

@@ -10,7 +10,7 @@ L'écran projeté et le pilotage d'une séance. **Responsable :** Kandyss. **Exi
 ## Déroulé
 1. Dès l'ouverture de la séance, l'écran projeté affiche le QR code de la séance avec, en dessous, 6 cases vides, et à côté la liste d'appel (EF-11, EF-12, EF-58).
 2. Le formateur fait glisser vers la droite l'interrupteur de chaque élève présent (vers la gauche pour absent), ou utilise « tous présents ». Chaque glissement est enregistré tout de suite, sans bouton de validation. Le camarade de l'élève apparaît aussitôt et se promène en bas de l'écran ; ramené à gauche, il disparaît. La classe le voit en direct (EF-71, voir [components/formateur/camarades/](../../../../components/formateur/camarades/index.md)).
-2 bis. Quand chaque élève est marqué, le bouton « Afficher le code » devient actif. Un clic : le code à 6 chiffres remplit les cases et change toutes les 35 s, avec un compte à rebours (EF-12). Le formateur peut encore corriger l'appel ensuite (EF-63).
+2 bis. Quand il a fini, le formateur clique sur « Afficher le code » (actif dès qu'un élève est présent). Les élèves non glissés sont enregistrés absents, et le code à 6 chiffres remplit les cases et change toutes les 35 s, avec un compte à rebours (EF-12). Le formateur peut encore corriger l'appel ensuite (EF-63).
 3. Le QR code reste identique pendant toute la séance (EF-11). Le code change toutes les 35 s par contre (EF-12).
 4. Seuls les élèves marqués présents à l'appel peuvent scanner, saisir le bon code et signer. Un élève marqué absent reste absent, même s'il reçoit le QR code et le code d'un de ses camarades. La liste se met à jour par SSE (Server-Sent Events) (EF-13), via [app/api/sessions/](../../../api/sessions/index.md).
 5. Le formateur ferme les signatures (EF-14) et exporte le CSV (EF-15).

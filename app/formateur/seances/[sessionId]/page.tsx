@@ -1,16 +1,17 @@
-// Écran projeté d'une séance (EF-11, EF-12).
-// Première version : QR code et 6 cases du code. L'appel glissant (EF-58) et
-// les camarades (EF-71) viendront s'ajouter à côté et en bas.
+// Écran projeté d'une séance (EF-11, EF-12, EF-58) : liste d'appel, QR code et 6 cases du code.
+// Les camarades (EF-71) viendront s'ajouter en bas.
 //
 // TODO (EF-44) : réserver au formateur propriétaire quand lib/auth (Eric) sera livré.
 import { headers } from "next/headers";
 import { notFound } from "next/navigation";
-import { CodeProjete } from "@/components/formateur/CodeProjete";
+import { EcranSeance } from "@/components/formateur/EcranSeance";
 import { QrCodeSeance } from "@/components/formateur/QrCodeSeance";
 import { Logo } from "@/components/Logo";
 import { heureParis, jourParis } from "@/lib/dates";
 import { db } from "@/lib/db";
 import { createToken } from "@/lib/qr-token";
+import { appelModifiable } from "@/lib/rules/appel";
+import { listeAppel } from "@/lib/services/presences";
 
 export default async function SeancePage({ params }: { params: Promise<{ sessionId: string }> }) {
   const { sessionId } = await params;
@@ -22,11 +23,13 @@ export default async function SeancePage({ params }: { params: Promise<{ session
       title: true,
       startsAt: true,
       endsAt: true,
+      signaturesClosedAt: true,
       matiere: { select: { name: true } },
       classe: { select: { name: true } },
     },
   });
   if (!session) notFound();
+  const liste = await listeAppel(session.id);
 
   // URL du QR code (contrat, section 3), construite sur l'adresse de la requête.
   const h = await headers();
@@ -45,11 +48,12 @@ export default async function SeancePage({ params }: { params: Promise<{ session
         </p>
       </header>
 
-      <section className="flex w-full max-w-[min(70vh,36rem)] flex-col items-center gap-6">
-        <QrCodeSeance url={url} />
-        {/* Provisoire : l'appel n'existe pas encore, le bouton est donc actif. */}
-        <CodeProjete sessionId={session.id} appelTermine />
-      </section>
+      <EcranSeance
+        sessionId={session.id}
+        listeInitiale={liste}
+        modifiable={appelModifiable(session, new Date())}
+        qr={<QrCodeSeance url={url} />}
+      />
     </main>
   );
 }
