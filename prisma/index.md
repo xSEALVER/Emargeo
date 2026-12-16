@@ -33,6 +33,6 @@ Mot de passe de tous les comptes : `demo1234`.
 | `theo.fournier`, `jade.mercier` | ETUDIANT | Paris, Animation 3D 2 |
 | `emma.blanc`, `noah.faure`, `chloe.girard` | ETUDIANT | Lille, Peinture 1 |
 
-Séances : une en cours par formateur, qui démarre au lancement et reste ouverte aux signatures 15 minutes ; trois d'hier, fermées, avec appel, présences, une signature réutilisée, une signature faite par le formateur et des signatures appréciées ; une demain à 9 h. Les séances en cours et à venir repartent de zéro à chaque lancement.
+Séances, avec des identifiants lisibles (`sophie-bernard-illustration-1-dessin-2026-12-17-matin`) : une en cours par formateur, qui démarre au lancement et reste ouverte aux signatures 15 minutes ; trois d'hier, fermées, avec appel, présences, une signature réutilisée, une signature faite par le formateur et des signatures appréciées ; une demain à 9 h. Les séances en cours et à venir repartent de zéro à chaque lancement.
 
 Le hachage utilise `bcryptjs` dans le seed, en attendant `lib/password.ts` (Eric).

@@ -1,0 +1,61 @@
+// Flux SSE de l'écran projeté (EF-12, EF-13). Contrat, section 6.
+// Pour l'instant : seulement l'événement `code`. L'événement `presences` viendra avec l'appel.
+// Rien en mémoire entre deux requêtes : le code est recalculé (EQ-06, EQ-09).
+//
+// TODO (EF-44) : réserver au formateur propriétaire quand lib/auth (Eric) sera livré.
+import { db } from "@/lib/db";
+import { currentCode } from "@/lib/session-code";
+
+export async function GET(req: Request, { params }: { params: Promise<{ sessionId: string }> }) {
+  const { sessionId } = await params;
+
+  const session = await db.session.findUnique({ where: { id: sessionId }, select: { id: true } });
+  if (!session) {
+    return Response.json(
+      { erreur: "SEANCE_INCONNUE", message: "Cette séance n'existe pas." },
+      { status: 404 },
+    );
+  }
+
+  const encoder = new TextEncoder();
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  let ferme = false;
+
+  const stream = new ReadableStream<Uint8Array>({
+    start(controller) {
+      const envoyerCode = () => {
+        if (ferme) return;
+        const { code, expireLe } = currentCode(sessionId, new Date());
+        const data = JSON.stringify({ code, expireLe: expireLe.toISOString() });
+        controller.enqueue(encoder.encode(`event: code\ndata: ${data}\n\n`));
+        // Prochain envoi juste après le changement de code.
+        timer = setTimeout(envoyerCode, expireLe.getTime() - Date.now() + 50);
+      };
+
+      envoyerCode();
+
+      // Arrêter quand le navigateur se déconnecte.
+      req.signal.addEventListener("abort", () => {
+        ferme = true;
+        clearTimeout(timer);
+        try {
+          controller.close();
+        } catch {
+          // déjà fermé
+        }
+      });
+    },
+    cancel() {
+      ferme = true;
+      clearTimeout(timer);
+    },
+  });
+
+  return new Response(stream, {
+    headers: {
+      "Content-Type": "text/event-stream; charset=utf-8",
+      "Cache-Control": "no-cache, no-transform",
+      Connection: "keep-alive",
+    },
+  });
+}

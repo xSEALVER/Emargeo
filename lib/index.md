@@ -4,6 +4,7 @@ Tout ce qui n'est pas de l'affichage.
 
 | Élément | Rôle | Responsable |
 |---|---|---|
+| `hmac.ts` | HMAC et comparaison à temps constant, communs au jeton et au code (EQ-09) | Kandyss |
 | `qr-token.ts` | Jeton du QR code, dont `verifyToken` (EF-11, EQ-09) | Kandyss |
 | `session-code.ts` | Code à 6 chiffres, dont `verifyCode` (EF-12, EQ-09) | Kandyss |
 | [auth/](auth/index.md) | Auth.js et droits | Eric |
@@ -22,4 +23,5 @@ Tout ce qui n'est pas de l'affichage.
 - Le calcul du jeton et celui du code doivent être distincts, pour que l'un ne révèle pas l'autre.
 - Comparaison à temps constant.
 - L'heure est un paramètre, pour tester sans attendre.
-- Ces fichiers ne doivent jamais être importés par un composant client.
+- Ces fichiers ne doivent jamais être importés par un composant client. Le secret est `QR_SECRET` (voir `.env.example`), absent du navigateur.
+- Les durées (35 s, 10 s) sont dans [rules/durees.ts](rules/durees.ts).

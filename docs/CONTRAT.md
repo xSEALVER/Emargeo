@@ -20,7 +20,7 @@ Le code et la signature sont donc deux requêtes séparées.
 
 ## 2. Conventions
 - JSON. Dates en ISO 8601 et en UTC (`2026-12-17T09:00:00Z`), affichées en Europe/Paris.
-- Les identifiants sont des **textes** (`cuid`), comme dans le schéma Prisma.
+- Les identifiants sont des **textes** (`cuid`), comme dans le schéma Prisma. Exception : une séance a un identifiant lisible, `formateur-classe-matiere-date-demijournee` (par exemple `sophie-bernard-illustration-1-dessin-2026-12-17-matin`), fabriqué par `lib/rules/id-seance.ts`. C'est lui qui apparaît dans les liens et le QR code.
 - **L'étudiant est identifié par sa connexion** (EF-02). Son identifiant n'est jamais envoyé par le navigateur, sinon il pourrait signer pour un autre.
 
 ## 3. Contenu du QR code (proposé)
@@ -29,7 +29,7 @@ https://<hôte>/etudiant/seances/<sessionId>/code?token=<token>
 ```
 
 ## 4. Fonctions partagées
-Écrites par Kandyss, utilisées par Eric. Paramètres et retours **proposés**.
+Écrites par Kandyss, utilisées par Eric. **Livrées** : Eric peut remplacer ses fausses versions.
 
 ```ts
 // lib/qr-token.ts
@@ -38,6 +38,9 @@ verifyToken(sessionId: string, token: string): boolean
 // lib/session-code.ts
 verifyCode(sessionId: string, code: string, now: Date): boolean
 ```
+- Passer `now = new Date()` : l'heure du serveur, jamais celle du navigateur.
+- Les deux ne lèvent jamais d'erreur sur une mauvaise entrée (vide, mal formée) : elles renvoient `false`. Elles lèvent une erreur seulement si `QR_SECRET` manque ou fait moins de 32 caractères.
+- Côté formateur seulement (Kandyss) : `createToken(sessionId)` pour l'URL du QR code, `currentCode(sessionId, now)` pour le code affiché et son `expireLe`.
 - `verifyToken` vérifie seulement que le jeton est celui de cette séance. L'ouverture des signatures est contrôlée à part, par la route.
 - `verifyCode` accepte le code de la période de 35 s en cours, et le précédent pendant 10 s.
 
