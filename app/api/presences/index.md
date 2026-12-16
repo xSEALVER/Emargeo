@@ -7,7 +7,7 @@ Le cœur de l'émargement. **Responsables :** Eric pour les routes, Kandyss pour
 - `route.ts` : `POST /api/presences`
 
 ## `POST /api/presences/code`
-1. Étudiant connecté et inscrit à la classe, sinon 403 (EF-43); s'il a été marqué absent à l'appel, refuser la signature (EF-58).
+1. Étudiant connecté et inscrit à la classe, sinon 403 (EF-43); marqué présent dans la table `Appel`, sinon refus (EF-58).
 2. Signatures ouvertes : séance commencée, moins de 15 minutes, non fermée (EF-55).
 3. Pas déjà signé (EF-26).
 4. Moins de 5 essais dans la dernière minute, comptés dans `CodeAttempt` (EF-23).

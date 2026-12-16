@@ -13,7 +13,7 @@ Vocabulaire : « séance » = le cours ; « connexion » = l'identification d'un
 Next.js (App Router) et TypeScript, Tailwind CSS et shadcn/ui, PostgreSQL et Prisma, Auth.js, SSE, `qrcode`, `@yudiel/react-qr-scanner`, `react-signature-canvas`, Vitest et Playwright, Docker Compose (services `app` et `db`), GitHub Actions.
 
 ## Répartition
-- **Kandyss** : schéma Prisma, côté formateur (séances, classes, inscriptions, comptes étudiants, QR rotatif, code à 6 chiffres, fermeture, suivi en direct, retrait d'une présence, export CSV), `lib/qr-token.ts` et `lib/session-code.ts`, tests Vitest de ces parties.
+- **Kandyss** : schéma Prisma, côté formateur (séances, classes, inscriptions, comptes étudiants, appel, QR code, code à 6 chiffres, fermeture, suivi en direct, retrait d'une présence, export CSV), `lib/qr-token.ts` et `lib/session-code.ts`, tests Vitest de ces parties.
 - **Eric** : connexion et rôles (Auth.js), écrans du super admin (écoles, formateurs, étudiants, matières), changement du mot de passe temporaire, génération des identifiants et hachage, Docker, CI, côté étudiant complet (écrans, scan, saisie du code, signature, historique), routes `/api/presences/code` et `/api/presences`, tests Playwright, mise en ligne.
 - **Ordre** : Kandyss livre le schéma mardi matin, puis Eric branche l'authentification dessus. Eric utilise de fausses versions de `verifyToken` et `verifyCode` jusqu'à la livraison des vraies.
 
@@ -44,7 +44,10 @@ Next.js (App Router) et TypeScript, Tailwind CSS et shadcn/ui, PostgreSQL et Pri
 ## Présences (Kandyss pour les règles, Eric pour l'API de signature)
 - **EF-55** On peut signer à partir du début de la séance et jusqu'à 15 minutes après, ou jusqu'à la fermeture par le formateur si elle arrive avant. Au-delà, la signature est refusée et l'étudiant est absent. Aucun statut « en retard » n'existe.
 - **EF-58** Avant d'afficher le QR code et le code, le formateur marque chaque élève présent ou absent. Seuls les élèves marqués présents peuvent scanner, saisir le bon code et signer. Un élève marqué absent reste absent : sa signature ne peut pas changer son statut.
-- **EF-59** Un inscrit à la classe sans présence est absent. Aucune ligne n'est créée pour les absents, y compris ceux marqués absents lors de l'appel.
+- **EF-59** Un inscrit à la classe sans présence est absent. Aucune ligne `Presence` n'est créée pour les absents. L'appel est enregistré à part, dans la table `Appel`.
+- **EF-63** Le formateur peut corriger l'appel tant que les signatures sont ouvertes. Un élève arrivé après l'appel, mais dans les 15 minutes, peut signer une fois marqué présent.
+- **EF-64** Il y a deux séances par jour, donc deux signatures : le matin (9 h à 13 h) et l'après-midi (14 h à 17 h 45). Un élève arrivé plus de 15 minutes après le début (après 9 h 15 ou 14 h 15) est absent pour cette demi-journée seulement. Il ne peut rejoindre le cours qu'à la pause (10 h 30 ou 15 h 30), sans pouvoir signer. Un absent du matin peut signer normalement l'après-midi.
+- **EF-65** Si un élève marqué présent ne peut pas signer (téléphone en panne par exemple), le formateur propriétaire signe à sa place, avec un motif obligatoire. Aucun code n'est demandé, mais les signatures doivent être ouvertes. L'action est tracée (qui, quand, pourquoi).
 
 ## Étudiant (écrans et API : Eric)
 - **EF-20** L'étudiant scanne le QR code et arrive sur la page de saisie du code.
@@ -55,6 +58,7 @@ Next.js (App Router) et TypeScript, Tailwind CSS et shadcn/ui, PostgreSQL et Pri
 - **EF-25** Il signe au doigt. L'heure enregistrée est celle du serveur.
 - **EF-26** Une seule signature par étudiant et par séance.
 - **EF-27** Une signature vide est refusée.
+- **EF-62** Une fois la signature enregistrée, un écran de confirmation affiche « Ta présence est enregistrée. Tu peux suivre ton cours. »
 - **EF-28** Il consulte l'historique de ses présences et absences.
 - **EF-29** QR invalide ou d'une autre séance, signatures fermées, trop tard ou déjà signé : un message clair l'explique.
 
@@ -78,7 +82,8 @@ Next.js (App Router) et TypeScript, Tailwind CSS et shadcn/ui, PostgreSQL et Pri
 4. **Retrait** : le formateur peut retirer une signature.
 5. **Comptes** : comptes de démonstration au lancement, création d'un compte en direct pendant la démo, import CSV si le temps le permet.
 6. **E-mail** : conservé dans le profil (unique), mais non utilisé pour se connecter.
-7. **Retard** : au-delà de 15 minutes après le début, c'est une absence. Pas de statut « en retard ».
+7. **Retard** : au-delà de 15 minutes après le début, c'est une absence. Pas de statut « en retard ». L'élève revient à la pause, mais reste absent pour la séance.
+8. **Panne de téléphone** : le formateur peut signer à la place d'un élève présent, avec un motif.
 
 ## Exigences issues des décisions
 - **EF-40** Identifiant unique de la forme `prenom.nom` (accents retirés, minuscules). En cas d'homonyme, ajouter un numéro (`marie.dupont2`).

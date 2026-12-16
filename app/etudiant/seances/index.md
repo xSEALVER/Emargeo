@@ -1,6 +1,6 @@
 # app/etudiant/seances/
 
-**Responsable :** Eric. **Exigences :** EF-21 à EF-27, EF-29, EF-43, EF-55.
+**Responsable :** Eric. **Exigences :** EF-21 à EF-27, EF-29, EF-43, EF-55, EF-62.
 
 ## Fichiers prévus
 - `[sessionId]/code/page.tsx` : saisie des 6 chiffres.
@@ -15,5 +15,9 @@
 - Inaccessible sans code accepté depuis moins de 3 minutes (EF-24).
 - Signature vide refusée à l'écran et sur le serveur (EF-27).
 - Le compte à rebours est indicatif : seule l'heure du serveur compte (EF-25).
+
+## Message de fin
+- Affiché sur la page de signature, une fois la présence enregistrée par le serveur : « Ta présence est enregistrée. Tu peux suivre ton cours. » (EF-62).
+- Si l'enregistrement échoue, afficher l'erreur, jamais ce message.
 
 Ces pages appellent [app/api/presences/](../../api/presences/index.md).

@@ -10,7 +10,7 @@ Un fichier par domaine : requêtes Prisma et transactions. Noms de fichiers **pr
 | `classes.ts` | Classes et inscriptions | Kandyss |
 | `etudiants.ts` | Comptes étudiants, utilisé aussi par l'écran du super admin | Kandyss |
 | `sessions.ts` | Séances, fermeture | Kandyss |
-| `presences.ts` | Retrait, liste, absents | Kandyss |
+| `presences.ts` | Appel, retrait, signature par le formateur, liste, absents | Kandyss |
 | `signature.ts` | Essais de code, signature, historique étudiant | Eric |
 
 `presences.ts` et `signature.ts` sont séparés pour que chacun travaille dans son fichier.

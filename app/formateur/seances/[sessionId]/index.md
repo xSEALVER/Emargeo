@@ -1,10 +1,10 @@
 # app/formateur/seances/[sessionId]/
 
-L'écran projeté et le pilotage d'une séance. **Responsable :** Kandyss. **Exigences :** EF-11 à EF-15, EF-44, EF-45, EF-59.
+L'écran projeté et le pilotage d'une séance. **Responsable :** Kandyss. **Exigences :** EF-11 à EF-15, EF-44, EF-45, EF-58, EF-59, EF-63 à EF-65.
 
 ## Fichiers prévus
 - `page.tsx` : QR code, code à 6 chiffres, liste des présents et des absents.
-- `actions.ts` : fermer les signatures, retirer une présence.
+- `actions.ts` : enregistrer et corriger l'appel, fermer les signatures, retirer une présence, signer à la place d'un élève.
 
 ## Déroulé
 1. Avant d'ouvrir les signatures, le formateur marque chaque élève présent ou absent et valide l'appel (EF-58).
@@ -17,4 +17,5 @@ L'écran projeté et le pilotage d'une séance. **Responsable :** Kandyss. **Exi
 - Le secret HMAC ne quitte jamais le serveur : le navigateur reçoit un jeton et un code déjà calculés.
 - Le motif est obligatoire pour retirer une présence, et le retrait est tracé (EF-45).
 - L'appel initial permet au formateur de marquer chaque élève présent ou absent avant l'affichage du QR code et du code.
+- Signer à la place d'un élève : motif obligatoire, élève marqué présent, signatures ouvertes (EF-65).
 - L'écran est projeté : ne pas y afficher les signatures ni les e-mails.

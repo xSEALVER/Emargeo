@@ -1,0 +1,129 @@
+# Contrat d'interface
+
+> **Brouillon à valider à deux** (Kandyss et Eric). Il remplace `api.md`. Toute modification passe par une Pull Request.
+> En cas de contradiction, [EXIGENCES.md](../EXIGENCES.md) a raison.
+> Les éléments marqués **proposé** ne viennent pas d'EXIGENCES.md : à accepter ou à corriger.
+
+## 1. Parcours
+1. Le formateur crée la séance, puis fait l'appel : chaque élève est marqué présent ou absent (EF-58).
+2. Il affiche le QR code, fixe pendant la séance, et le code à 6 chiffres, qui change toutes les 35 s (EF-11, EF-12).
+3. L'étudiant, connecté à son compte, **scanne le QR code** affiché par le formateur (EF-20).
+4. **Il saisit le code** à 6 chiffres.
+5. Le code est bon : **l'écran devient vert** (EF-21).
+6. **Il signe** au doigt, dans les 3 minutes (EF-24, EF-25).
+7. **Un message de fin s'affiche** : « Ta présence est enregistrée. Tu peux suivre ton cours. » (EF-62).
+8. La présence apparaît en direct chez le formateur (EF-13).
+
+Le code et la signature sont donc deux requêtes séparées.
+
+## 2. Conventions
+- JSON. Dates en ISO 8601 et en UTC (`2026-12-17T09:00:00Z`), affichées en Europe/Paris.
+- Les identifiants sont des **textes** (`cuid`), comme dans le schéma Prisma.
+- **L'étudiant est identifié par sa connexion** (EF-02). Son identifiant n'est jamais envoyé par le navigateur, sinon il pourrait signer pour un autre.
+
+## 3. Contenu du QR code (proposé)
+```
+https://<hôte>/etudiant/seances/<sessionId>/code?token=<token>
+```
+
+## 4. Fonctions partagées
+Écrites par Kandyss, utilisées par Eric. Paramètres et retours **proposés**.
+
+```ts
+// lib/qr-token.ts
+verifyToken(sessionId: string, token: string): boolean
+
+// lib/session-code.ts
+verifyCode(sessionId: string, code: string, now: Date): boolean
+```
+- `verifyToken` vérifie seulement que le jeton est celui de cette séance. L'ouverture des signatures est contrôlée à part, par la route.
+- `verifyCode` accepte le code de la période de 35 s en cours, et le précédent pendant 10 s.
+
+## 5. Routes de l'étudiant (Eric)
+
+### `POST /api/presences/code`
+```json
+{ "sessionId": "cm4x8k2p00001", "token": "…", "code": "482913" }
+```
+Réponse `200`, où `signerAvant` est l'heure limite pour signer (EF-24) :
+```json
+{ "signerAvant": "2026-12-17T09:05:00Z" }
+```
+
+### `POST /api/presences`
+```json
+{ "sessionId": "cm4x8k2p00001", "signature": "data:image/png;base64,iVBORw0KGgo…" }
+```
+Réponse `201` :
+```json
+{ "signedAt": "2026-12-17T09:03:12Z" }
+```
+L'écran de fin (EF-62) s'affiche seulement après cette réponse `201`, jamais avant.
+
+Taille maximale de `signature` : 200 Ko (**proposé**, EQ-11).
+
+## 6. Routes du formateur (Kandyss, proposées)
+Réservées au formateur propriétaire de la séance (EF-44).
+
+| Route | Réponse |
+|---|---|
+| `GET /api/sessions/[sessionId]/live` | Flux SSE |
+| `GET /api/sessions/[sessionId]/export` | Fichier CSV |
+
+Le flux envoie deux événements :
+```
+event: code
+data: { "code": "482913", "expireLe": "2026-12-17T09:00:35Z" }
+
+event: presences
+data: [ { "studentId": "cm4x8…", "name": "Léa Martin", "signedAt": "2026-12-17T09:03:12Z" } ]
+```
+`signedAt` vaut `null` tant que l'élève n'a pas signé. Les signatures ne sont pas envoyées, car l'écran est projeté.
+
+L'appel, la fermeture et le retrait d'une présence passent par des Server Actions, pas par une route.
+
+## 7. Erreurs
+Toujours la même forme :
+```json
+{ "erreur": "CODE_INVALIDE", "message": "Ce code n'est pas le bon. Vérifie au tableau, ou va voir ton formateur." }
+```
+
+| HTTP | `erreur` | Quand | Code | Signature |
+|---|---|---|---|---|
+| 400 | `CHAMP_MANQUANT` | Champ absent ou vide | oui | oui |
+| 400 | `QR_INVALIDE` | Jeton faux ou d'une autre séance (EF-29) | oui | |
+| 400 | `CODE_INVALIDE` | Code faux ou expiré (EF-22) | oui | |
+| 400 | `SIGNATURE_VIDE` | Zone de signature vide (EF-27) | | oui |
+| 401 | `NON_CONNECTE` | Pas de connexion (EF-02) | oui | oui |
+| 403 | `ACCES_REFUSE` | Mauvais rôle (EF-03) | oui | oui |
+| 403 | `NON_INSCRIT` | Pas dans la classe (EF-43) | oui | oui |
+| 403 | `APPEL_NON_FAIT` | Élève pas encore marqué à l'appel (EF-58) | oui | oui |
+| 403 | `ELEVE_ABSENT` | Marqué absent à l'appel (EF-58) | oui | oui |
+| 403 | `PAS_COMMENCEE` | La séance n'a pas commencé (EF-55) | oui | oui |
+| 403 | `SIGNATURES_FERMEES` | Fermées par le formateur (EF-14) | oui | oui |
+| 403 | `TROP_TARD` | Plus de 15 minutes après le début (EF-55) | oui | oui |
+| 403 | `CODE_NON_VALIDE` | Aucun code accepté depuis moins de 3 minutes (EF-24) | | oui |
+| 404 | `SEANCE_INCONNUE` | La séance n'existe pas | oui | oui |
+| 409 | `DEJA_SIGNE` | Déjà signé (EF-26) | oui | oui |
+| 413 | `SIGNATURE_TROP_LOURDE` | Image trop grande (EQ-11) | | oui |
+| 429 | `TROP_D_ESSAIS` | Plus de 5 essais en une minute (EF-23) | oui | |
+
+## 8. Appel
+- Enregistré dans la table `Appel`, une ligne par élève et par séance. Pas de ligne : `APPEL_NON_FAIT`. `present` à faux : `ELEVE_ABSENT`.
+- Le formateur peut corriger l'appel tant que les signatures sont ouvertes. Un élève arrivé dans les 15 minutes signe une fois marqué présent (EF-63).
+- **Proposé :** pour passer à « absent » un élève qui a déjà signé, le formateur retire d'abord sa signature, avec un motif (EF-45). Sinon l'appel et la signature se contrediraient.
+
+## 9. Signature par le formateur (EF-65)
+- Server Action réservée au formateur propriétaire, pas de route. Elle reçoit la séance, l'élève, la signature dessinée par le formateur et le motif.
+- Mêmes contrôles que pour l'élève (appel, signatures ouvertes, pas déjà signé, signature non vide et de taille acceptée), sans le QR code ni le code.
+- Trace : une ligne `PresenceLog` dont `actorId` est le formateur et `reason` le motif. C'est ce qui distingue cette signature de celle d'un élève. Aucun champ à ajouter au schéma.
+
+## 10. Retard (EF-64)
+Pas de statut « en retard ». Après 15 minutes, l'élève reçoit `TROP_TARD` et reste absent pour la séance, même s'il revient à la pause.
+
+Il y a deux séances par jour, indépendantes : chacune a son appel, son QR code et sa signature. Un absent du matin peut donc signer l'après-midi.
+
+| Séance | Horaires | Signature possible | Retour à la pause |
+|---|---|---|---|
+| Matin | 9 h à 13 h | de 9 h à 9 h 15 | 10 h 30 |
+| Après-midi | 14 h à 17 h 45 | de 14 h à 14 h 15 | 15 h 30 |
