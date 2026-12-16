@@ -32,8 +32,8 @@ Next.js (App Router) et TypeScript, Tailwind CSS et shadcn/ui, PostgreSQL et Pri
 
 ## Formateur (Kandyss)
 - **EF-10** Le formateur crée une séance avec un titre, une matière, une classe de son école, un début et une fin.
-- **EF-11** Après l'appel, il affiche le QR code de la séance. Le jeton reste identique pendant toute la séance et n'est valable que pour cette séance lorsque les signatures sont ouvertes.
-- **EF-12** Après avoir marqué chaque élève présent ou absent, le formateur affiche un code à 6 chiffres avec le QR code. Le code change toutes les 35 s (10 s de tolérance).
+- **EF-11** Dès l'ouverture de la séance, il projette le QR code de la séance, pendant qu'il fait l'appel. Le jeton reste identique pendant toute la séance et n'est valable que pour cette séance lorsque les signatures sont ouvertes.
+- **EF-12** Sous le QR code, 6 cases restent vides pendant l'appel. Quand chaque élève est marqué présent ou absent, le formateur clique sur « Afficher le code » : le code à 6 chiffres apparaît dans les cases. Le code change toutes les 35 s (10 s de tolérance).
 - **EF-13** La liste des présences se met à jour en direct (SSE).
 - **EF-14** Il ferme les signatures. Ensuite, plus aucune présence n'est enregistrée pour la séance.
 - **EF-15** Il exporte les présences en CSV.
@@ -41,11 +41,11 @@ Next.js (App Router) et TypeScript, Tailwind CSS et shadcn/ui, PostgreSQL et Pri
 - **EF-53** Une classe peut avoir plusieurs formateurs (un par matière). Chaque séance appartient à une classe.
 - **EF-57** Tout formateur d'une école crée des classes dans son école et y inscrit des étudiants de son école.
 - **EF-70** Une classe compte au plus 10 élèves inscrits. Moins, c'est possible ; l'inscription d'un 11e élève est refusée avec un message clair (formulaire et import CSV d'EF-50).
-- **EF-71** Camarades : pendant l'appel puis sur l'écran du QR code, chaque élève marqué présent fait apparaître un petit personnage qui se promène de gauche à droite en bas de l'écran, avec son prénom au-dessus de la tête (étiquette arrondie, fond blanc, texte noir). Un élève corrigé en absent fait disparaître le sien. Le personnage d'un élève change à chaque séance, reste le même pendant la séance, et deux élèves d'une même séance n'ont jamais le même.
+- **EF-71** Camarades : sur l'écran projeté, chaque élève marqué présent fait apparaître un petit personnage qui se promène de gauche à droite en bas de l'écran, avec son prénom au-dessus de la tête (étiquette arrondie, fond blanc, texte noir). Un élève remis en absent fait disparaître le sien. Comme l'appel se fait sur l'écran projeté, la classe voit les personnages apparaître et disparaître en direct. Le personnage d'un élève change à chaque séance, reste le même pendant la séance, et deux élèves d'une même séance n'ont jamais le même.
 
 ## Présences (Kandyss pour les règles, Eric pour l'API de signature)
 - **EF-55** On peut signer à partir du début de la séance et jusqu'à 15 minutes après, ou jusqu'à la fermeture par le formateur si elle arrive avant. Au-delà, la signature est refusée et l'étudiant est absent. Aucun statut « en retard » n'existe.
-- **EF-58** Avant d'afficher le QR code et le code, le formateur marque chaque élève présent ou absent. Seuls les élèves marqués présents peuvent scanner, saisir le bon code et signer. Un élève marqué absent reste absent : sa signature ne peut pas changer son statut.
+- **EF-58** Le formateur fait l'appel sur l'écran projeté, à côté du QR code : une liste des élèves avec un interrupteur par élève, qu'il fait glisser vers la droite pour le marquer présent (vers la gauche pour absent), et un raccourci « tous présents ». Seuls les élèves marqués présents peuvent scanner, saisir le bon code et signer. Un élève marqué absent reste absent : sa signature ne peut pas changer son statut.
 - **EF-59** Un inscrit à la classe sans présence est absent. Aucune ligne `Presence` n'est créée pour les absents. L'appel est enregistré à part, dans la table `Appel`.
 - **EF-63** Le formateur peut corriger l'appel tant que les signatures sont ouvertes. Un élève arrivé après l'appel, mais dans les 15 minutes, peut signer une fois marqué présent.
 - **EF-64** Il y a deux séances par jour, donc deux signatures : le matin (9 h à 13 h) et l'après-midi (14 h à 17 h 45). Un élève arrivé plus de 15 minutes après le début (après 9 h 15 ou 14 h 15) est absent pour cette demi-journée seulement. Il ne peut rejoindre le cours qu'à la pause (10 h 30 ou 15 h 30), sans pouvoir signer. Un absent du matin peut signer normalement l'après-midi.

@@ -9,9 +9,9 @@ Les camarades : un petit personnage par élève présent, qui se promène en bas
 Les images sont dans [public/camarades/](../../../public/camarades/) (`camarade_1.png`, `camarade_2.png`...). L'attribution d'un personnage à un élève est une règle pure, dans [lib/rules/](../../../lib/rules/index.md).
 
 ## Où il s'affiche
-- Sur [app/formateur/seances/[sessionId]/](../../../app/formateur/seances/[sessionId]/index.md), pendant l'appel puis sur l'écran du QR code.
-- Pendant l'appel, la liste vient de l'état de la page : un clic sur « présent » ajoute le personnage tout de suite, « absent » le retire.
-- Sur l'écran du QR code, la liste vient du flux SSE ([app/api/sessions/](../../../app/api/sessions/index.md)), qui envoie `present` et `camarade` pour chaque élève.
+- Sur [app/formateur/seances/[sessionId]/](../../../app/formateur/seances/[sessionId]/index.md), sur l'écran projeté, qui montre en même temps le QR code, le code et la liste d'appel.
+- Quand le formateur glisse un interrupteur, la page ajoute ou retire le personnage tout de suite, sans attendre le serveur.
+- Sinon, la liste vient du flux SSE ([app/api/sessions/](../../../app/api/sessions/index.md)), qui envoie `present` et `camarade` pour chaque élève.
 
 ## Apparence
 - Personnage d'environ 80 px de haut, collé au bas de l'écran, au-dessus de tout le reste, sans cacher le QR code ni le code.
