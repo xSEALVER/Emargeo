@@ -47,6 +47,7 @@ model User {
 
   sessionsCreated Session[]     @relation("SessionFormateur")
   inscriptions    Inscription[]
+  appels          Appel[]
   presences       Presence[]    @relation("PresenceStudent")
   attempts        CodeAttempt[]
 
@@ -90,6 +91,7 @@ model Session {
   formateur         User      @relation("SessionFormateur", fields: [formateurId], references: [id])
   createdAt         DateTime  @default(now())
 
+  appels       Appel[]
   presences    Presence[]
   attempts     CodeAttempt[]
   logs         PresenceLog[]
@@ -107,6 +109,20 @@ model Inscription {
   student   User   @relation(fields: [studentId], references: [id], onDelete: Cascade)
 
   @@id([classeId, studentId])
+  @@index([studentId])
+}
+
+// Appel fait par le formateur avant d'afficher le QR code : EF-58, EF-63
+// Pas de ligne = élève pas encore marqué. Seul present = true permet de signer.
+model Appel {
+  sessionId String
+  studentId String
+  present   Boolean
+  markedAt  DateTime @updatedAt // heure du dernier marquage, correction comprise
+  session   Session  @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+  student   User     @relation(fields: [studentId], references: [id], onDelete: Cascade)
+
+  @@id([sessionId, studentId])
   @@index([studentId])
 }
 

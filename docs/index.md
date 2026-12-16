@@ -3,7 +3,7 @@
 **Responsable :** à deux.
 
 ## Contenu prévu
-- `CONTRAT.md` (proposé) : le contrat d'interface cité dans EXIGENCES.md.**
+- [CONTRAT.md](CONTRAT.md) : le contrat d'interface cité dans EXIGENCES.md. Brouillon à valider à deux.
 
 ## Ce que le contrat doit fixer
 - `verifyToken` et `verifyCode` : paramètres et valeur de retour. Eric code avec de fausses versions en attendant celles de Kandyss, les signatures doivent donc être identiques.

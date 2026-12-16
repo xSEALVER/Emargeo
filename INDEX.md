@@ -57,6 +57,8 @@ page ou route (app/)  ->  service (lib/services/)  ->  base (Prisma)
 
 ## Décisions prises
 - **Appel manuel avant les signatures** (EF-58) : le formateur marque chaque élève présent ou absent avant d'afficher le QR code et le code. Seuls les élèves marqués présents peuvent signer; un scan ne peut pas transformer un absent en présent. Le QR reste identique pendant la séance; le code change toutes les 35 s.
+- **Deux séances par jour** (EF-64) : matin (9 h à 13 h) et après-midi (14 h à 17 h 45), avec une signature chacune. Après 15 minutes, l'élève est absent pour cette demi-journée seulement.
+- **Panne de téléphone** (EF-65) : le formateur peut signer à la place d'un élève présent, avec un motif.
 - **Mot de passe temporaire** (EF-60) : changement obligatoire à la première connexion, dans [app/mot-de-passe/](app/mot-de-passe/index.md).
 - **Super admin** (EF-61) : il crée aussi des comptes étudiants, dans [app/admin/etudiants/](app/admin/etudiants/index.md).
 - **Identifiants et hachage** : écrits par Eric, utilisés par les deux.

@@ -10,4 +10,6 @@
 - Mot de passe temporaire : le reste de l'application est bloqué jusqu'au changement (EF-60).
 - Trop d'essais (EF-23), délai de 3 minutes dépassé (EF-24), signature vide ou trop lourde (EF-27, EQ-11).
 - Deux signatures simultanées : une seule présence (EF-26).
+- Appel : élève non marqué ou absent refusé, puis accepté après correction (EF-58, EF-63).
+- Signature par le formateur : refusée sans motif, pour un élève absent ou après fermeture, et tracée (EF-65).
 - Retrait, puis resignature, avec les traces (EF-45).
