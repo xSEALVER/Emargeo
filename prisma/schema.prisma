@@ -1,5 +1,5 @@
-// Emargeo : schéma de base de données (brouillon, à valider à deux)
-// Réf. exigences : EF-10 à EF-50, EQ-06, EQ-07
+// Emargeo : schéma de base de données (validé à deux)
+// Réf. exigences : EF-10 à EF-69, EQ-06, EQ-07
 
 generator client {
   provider = "prisma-client-js"
@@ -67,7 +67,7 @@ model Classe {
   @@unique([ecoleId, name])
 }
 
-// Une matière enseignée (Français, Anglais, Mathématiques...) : EF-56
+// Une matière enseignée (2D, 3D, peinture, dessin, sculpture...) : EF-56
 model Matiere {
   id       String    @id @default(cuid())
   name     String    @unique
@@ -137,6 +137,8 @@ model Presence {
   signedAt      DateTime       @default(now()) // heure serveur, EF-25
   removedAt     DateTime?      // retrait par le formateur, EF-45
   removedReason String?
+  reused        Boolean        @default(false) // signature reprise d'une séance précédente, EF-67
+  appreciatedAt DateTime?      // vide = non appréciée, rempli = 1 point bonus, EF-68
   session       Session        @relation(fields: [sessionId], references: [id], onDelete: Cascade)
   student       User           @relation("PresenceStudent", fields: [studentId], references: [id], onDelete: Cascade)
 
@@ -158,6 +160,7 @@ model PresenceLog {
   @@index([sessionId, at])
 }
 
+// Essais de code (au plus 5 par minute, compté en base) : EF-23, EQ-06
 model CodeAttempt {
   id        String   @id @default(cuid())
   sessionId String
