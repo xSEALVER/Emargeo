@@ -5,6 +5,7 @@
 // TODO : utiliser lib/password.ts (Eric) quand il existera, au lieu de bcryptjs ici.
 import { PrismaClient, Role } from "@prisma/client";
 import bcrypt from "bcryptjs";
+import { idSeance } from "../lib/rules/id-seance";
 
 const db = new PrismaClient();
 
@@ -160,9 +161,10 @@ async function main() {
     }
   }
 
-  // Séances : identifiants fixes pour rester relançable.
+  // Séances : identifiant lisible formateur-classe-matiere-date-demijournee (lib/rules/id-seance.ts).
+  // `cle` sert seulement à relier les séances aux présences de démonstration ci-dessous.
   type Seance = {
-    id: string;
+    cle: string;
     title: string;
     matiere: (typeof MATIERES)[number];
     classe: string;
@@ -177,15 +179,28 @@ async function main() {
 
   const SEANCES: Seance[] = [
     // En cours : signable pendant 15 minutes après le lancement (EF-55).
-    { id: "seed-paris-direct", title: "Croquis de personnage", matiere: "Dessin", classe: "Illustration 1", formateur: "sophie.bernard", startsAt: now, endsAt: in3h },
-    { id: "seed-lille-direct", title: "Nature morte à l'huile", matiere: "Peinture", classe: "Peinture 1", formateur: "martin.leroy", startsAt: now, endsAt: in3h },
+    { cle: "paris-direct", title: "Croquis de personnage", matiere: "Dessin", classe: "Illustration 1", formateur: "sophie.bernard", startsAt: now, endsAt: in3h },
+    { cle: "lille-direct", title: "Nature morte à l'huile", matiere: "Peinture", classe: "Peinture 1", formateur: "martin.leroy", startsAt: now, endsAt: in3h },
     // Passées : appel fait, signatures fermées, présences et points bonus.
-    { id: "seed-paris-hier-matin", title: "Perspective et volumes", matiere: "2D", classe: "Illustration 1", formateur: "sophie.bernard", startsAt: paris(-1, 9), endsAt: paris(-1, 13), closed: true },
-    { id: "seed-paris-hier-aprem", title: "Modélisation low poly", matiere: "3D", classe: "Animation 3D 2", formateur: "sophie.bernard", startsAt: paris(-1, 14), endsAt: paris(-1, 17, 45), closed: true },
-    { id: "seed-lille-hier-matin", title: "Modelage en argile", matiere: "Sculpture", classe: "Peinture 1", formateur: "martin.leroy", startsAt: paris(-1, 9), endsAt: paris(-1, 13), closed: true },
+    { cle: "paris-hier-matin", title: "Perspective et volumes", matiere: "2D", classe: "Illustration 1", formateur: "sophie.bernard", startsAt: paris(-1, 9), endsAt: paris(-1, 13), closed: true },
+    { cle: "paris-hier-aprem", title: "Modélisation low poly", matiere: "3D", classe: "Animation 3D 2", formateur: "sophie.bernard", startsAt: paris(-1, 14), endsAt: paris(-1, 17, 45), closed: true },
+    { cle: "lille-hier-matin", title: "Modelage en argile", matiere: "Sculpture", classe: "Peinture 1", formateur: "martin.leroy", startsAt: paris(-1, 9), endsAt: paris(-1, 13), closed: true },
     // À venir
-    { id: "seed-paris-demain", title: "Couleur et lumière", matiere: "Peinture", classe: "Illustration 1", formateur: "sophie.bernard", startsAt: paris(1, 9), endsAt: paris(1, 13) },
+    { cle: "paris-demain", title: "Couleur et lumière", matiere: "Peinture", classe: "Illustration 1", formateur: "sophie.bernard", startsAt: paris(1, 9), endsAt: paris(1, 13) },
   ];
+
+  const ids = new Map(SEANCES.map((s) => [s.cle, idSeance(s)]));
+  const id = (s: Seance) => ids.get(s.cle)!;
+
+  // Ménage : les séances de démo d'un lancement précédent (autre jour, autre demi-journée,
+  // ou anciens identifiants « seed-… ») sont supprimées avec leurs présences (cascade).
+  await db.session.deleteMany({
+    where: {
+      formateurId: { in: FORMATEURS.map((f) => users.get(f.username)!) },
+      OR: [{ id: { startsWith: "seed-" } }, { title: { in: SEANCES.map((s) => s.title) } }],
+      id: { notIn: [...ids.values()] },
+    },
+  });
 
   for (const s of SEANCES) {
     const classeId = classes.get(s.classe)!;
@@ -200,11 +215,11 @@ async function main() {
       ecoleId: ecoles.get(classe.ecole)!, // toujours l'école de la classe
       formateurId: users.get(s.formateur)!,
     };
-    await db.session.upsert({ where: { id: s.id }, update: data, create: { id: s.id, ...data } });
+    await db.session.upsert({ where: { id: id(s) }, update: data, create: { id: id(s), ...data } });
   }
 
   // Les séances en cours et à venir repartent de zéro à chaque lancement.
-  const fraiches = SEANCES.filter((s) => !s.closed).map((s) => s.id);
+  const fraiches = SEANCES.filter((s) => !s.closed).map(id);
   await db.$transaction([
     db.presenceLog.deleteMany({ where: { sessionId: { in: fraiches } } }),
     db.codeAttempt.deleteMany({ where: { sessionId: { in: fraiches } } }),
@@ -216,19 +231,19 @@ async function main() {
   // faite par le formateur (EF-65), des signatures appréciées (EF-68).
   type Etat = "absent" | "dessin" | "apprecie" | "reutilise" | "formateur";
   const PASSE: Record<string, Record<string, Etat>> = {
-    "seed-paris-hier-matin": {
+    "paris-hier-matin": {
       "lucas.moreau": "apprecie",
       "lola.petit": "apprecie",
       "hugo.lambert": "dessin",
       "ines.garcia": "formateur",
       "nina.roux": "absent",
     },
-    "seed-paris-hier-aprem": {
+    "paris-hier-aprem": {
       "theo.fournier": "dessin",
       "jade.mercier": "absent",
       "lucas.moreau": "reutilise",
     },
-    "seed-lille-hier-matin": {
+    "lille-hier-matin": {
       "emma.blanc": "apprecie",
       "noah.faure": "dessin",
       "chloe.girard": "absent",
@@ -236,36 +251,37 @@ async function main() {
   };
 
   for (const s of SEANCES.filter((x) => x.closed)) {
-    const etats = PASSE[s.id] ?? {};
+    const etats = PASSE[s.cle] ?? {};
+    const sessionId = id(s);
     const signedAt = new Date(s.startsAt.getTime() + 5 * 60 * 1000);
     const formateurId = users.get(s.formateur)!;
 
     for (const [username, etat] of Object.entries(etats)) {
       const studentId = users.get(username)!;
-      const key = { sessionId_studentId: { sessionId: s.id, studentId } };
+      const key = { sessionId_studentId: { sessionId, studentId } };
       await db.appel.upsert({
         where: key,
         update: { present: etat !== "absent" },
-        create: { sessionId: s.id, studentId, present: etat !== "absent" },
+        create: { sessionId, studentId, present: etat !== "absent" },
       });
       if (etat === "absent") continue; // un absent n'a pas de ligne Presence (EF-59)
 
       const data = {
-        signature: signature(etat === "reutilise" ? `${username}-seed-paris-hier-matin` : `${username}-${s.id}`),
+        signature: signature(etat === "reutilise" ? `${username}-paris-hier-matin` : `${username}-${s.cle}`),
         signedAt,
         reused: etat === "reutilise",
         appreciatedAt: etat === "apprecie" ? new Date(s.endsAt.getTime() - 30 * 60 * 1000) : null,
         removedAt: null,
         removedReason: null,
       };
-      await db.presence.upsert({ where: key, update: data, create: { sessionId: s.id, studentId, ...data } });
+      await db.presence.upsert({ where: key, update: data, create: { sessionId, studentId, ...data } });
 
       const reason = etat === "formateur" ? "Téléphone en panne" : null;
       const actorId = etat === "formateur" ? formateurId : studentId;
-      const log = await db.presenceLog.findFirst({ where: { sessionId: s.id, studentId, action: "SIGNE" } });
+      const log = await db.presenceLog.findFirst({ where: { sessionId, studentId, action: "SIGNE" } });
       if (!log) {
         await db.presenceLog.create({
-          data: { sessionId: s.id, studentId, action: "SIGNE", actorId, reason, at: signedAt },
+          data: { sessionId, studentId, action: "SIGNE", actorId, reason, at: signedAt },
         });
       }
     }
