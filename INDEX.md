@@ -62,7 +62,7 @@ Démarrage et commandes : voir [README.md](README.md).
 | `proxy.ts` (**à créer**, ancien `middleware.ts`) | Première barrière pour les visiteurs non connectés | EF-02 |
 
 ## Décisions prises
-- **Appel manuel avant les signatures** (EF-58) : le formateur marque chaque élève présent ou absent avant d'afficher le QR code et le code. Seuls les élèves marqués présents peuvent signer; un scan ne peut pas transformer un absent en présent. Le QR reste identique pendant la séance; le code change toutes les 35 s.
+- **Appel glissant, QR déjà projeté** (EF-58, EF-12) : le QR code est projeté dès l'ouverture de la séance, avec 6 cases vides en dessous. Le code n'apparaît dans les cases qu'après l'appel, quand le formateur clique sur « Afficher le code ». À côté du QR, le formateur fait glisser vers la droite l'interrupteur de chaque élève présent, et son camarade apparaît en bas de l'écran (EF-71). Seuls les élèves marqués présents peuvent signer; un scan ne peut pas transformer un absent en présent. Le QR reste identique pendant la séance; le code change toutes les 35 s.
 - **Deux séances par jour** (EF-64) : matin (9 h à 13 h) et après-midi (14 h à 17 h 45), avec une signature chacune. Après 15 minutes, l'élève est absent pour cette demi-journée seulement.
 - **Panne de téléphone** (EF-65) : le formateur peut signer à la place d'un élève présent, avec un motif.
 - **Mot de passe temporaire** (EF-60) : changement obligatoire à la première connexion, dans [app/mot-de-passe/](app/mot-de-passe/index.md).

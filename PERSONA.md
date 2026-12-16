@@ -58,8 +58,8 @@ Emargeo est vendu à un **centre de formations artistiques qui regroupe plusieur
 - **Contexte :** rattachée à une seule école celle de Paris, enseigne plusieurs matières à plusieurs classes (EF-52). Peut créer des classes et y inscrire des étudiants de son école (EF-57, EF-42).
 - **Parcours clé, en début de cours :**
   1. ouvrir ou créer la séance (titre, matière, classe, début, fin : EF-10) ;
-  2. faire l'appel : marquer chaque élève présent ou absent (EF-58) ;
-  3. projeter le QR code et le code à 6 chiffres qui change toutes les 35 s (EF-11, EF-12) ;
+  2. projeter le QR code dès l'ouverture, avec 6 cases vides en dessous (EF-11) ;
+  3. faire l'appel sur le même écran : glisser l'interrupteur de chaque élève présent, dont le camarade apparaît en bas de l'écran (EF-58, EF-71), puis cliquer sur « Afficher le code » : le code à 6 chiffres, qui change toutes les 35 s, remplit les cases (EF-12) ;
   4. suivre les signatures en direct (EF-13) ;
   5. fermer les signatures (EF-14), au plus tard 15 min après le début (EF-55) ;
   6. exporter en CSV (EF-15) ; si besoin, retirer une signature avec un motif (EF-45) ;
@@ -69,7 +69,7 @@ Emargeo est vendu à un **centre de formations artistiques qui regroupe plusieur
 - **Compétence numérique :** variable. Ne doit pas avoir besoin d'une formation.
 
 **Implications UX :**
-- appel en une seule liste, un clic par élève, avec un raccourci du type « tous présents » ;
+- appel en une seule liste à côté du QR code, un interrupteur à glisser par élève, avec un raccourci du type « tous présents » ;
 - écran de projection lisible du fond de la salle : QR et code très grands, compte à rebours visible avant le changement de code ;
 - liste en direct claire : qui a signé, qui manque ;
 - actions sensibles (fermer, retirer une signature) protégées par une confirmation, motif obligatoire pour le retrait ;
@@ -85,8 +85,8 @@ Emargeo est vendu à un **centre de formations artistiques qui regroupe plusieur
 - **Contexte :** rattachée à une seule école celle de Lille, enseigne plusieurs matières à plusieurs classes (EF-52). Peut créer des classes et y inscrire des étudiants de son école (EF-57, EF-42).
 - **Parcours clé, en début de cours :**
   1. ouvrir ou créer la séance (titre, matière, classe, début, fin : EF-10) ;
-  2. faire l'appel : marquer chaque élève présent ou absent (EF-58) ;
-  3. projeter le QR code et le code à 6 chiffres qui change toutes les 35 s (EF-11, EF-12) ;
+  2. projeter le QR code dès l'ouverture, avec 6 cases vides en dessous (EF-11) ;
+  3. faire l'appel sur le même écran : glisser l'interrupteur de chaque élève présent, dont le camarade apparaît en bas de l'écran (EF-58, EF-71), puis cliquer sur « Afficher le code » : le code à 6 chiffres, qui change toutes les 35 s, remplit les cases (EF-12) ;
   4. suivre les signatures en direct (EF-13) ;
   5. fermer les signatures (EF-14), au plus tard 15 min après le début (EF-55) ;
   6. exporter en CSV (EF-15) ; si besoin, retirer une signature avec un motif (EF-45) ;
@@ -96,7 +96,7 @@ Emargeo est vendu à un **centre de formations artistiques qui regroupe plusieur
 - **Compétence numérique :** variable. Ne doit pas avoir besoin d'une formation.
 
 **Implications UX :**
-- appel en une seule liste, un clic par élève, avec un raccourci du type « tous présents » ;
+- appel en une seule liste à côté du QR code, un interrupteur à glisser par élève, avec un raccourci du type « tous présents » ;
 - écran de projection lisible du fond de la salle : QR et code très grands, compte à rebours visible avant le changement de code ;
 - liste en direct claire : qui a signé, qui manque ;
 - actions sensibles (fermer, retirer une signature) protégées par une confirmation, motif obligatoire pour le retrait ;

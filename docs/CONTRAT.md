@@ -5,8 +5,9 @@
 > Les éléments marqués **proposé** ne viennent pas d'EXIGENCES.md : à accepter ou à corriger.
 
 ## 1. Parcours
-1. Le formateur crée la séance, puis fait l'appel : chaque élève est marqué présent ou absent (EF-58).
-2. Il affiche le QR code, fixe pendant la séance, et le code à 6 chiffres, qui change toutes les 35 s (EF-11, EF-12).
+1. Le formateur ouvre la séance : le QR code, fixe pendant la séance, est projeté tout de suite, avec 6 cases vides en dessous (EF-11, EF-12).
+2. Sur le même écran, il fait l'appel en faisant glisser l'interrupteur de chaque élève présent ; son camarade apparaît en bas de l'écran (EF-58, EF-71).
+2 bis. Une fois chaque élève marqué, il clique sur « Afficher le code » : le code à 6 chiffres, qui change toutes les 35 s, remplit les cases (EF-12).
 3. L'étudiant, connecté à son compte, **scanne le QR code** affiché par le formateur (EF-20).
 4. **Il saisit le code** à 6 chiffres.
 5. Le code est bon : **l'écran devient vert** (EF-21).
@@ -128,6 +129,9 @@ Toujours la même forme :
 
 ## 8. Appel
 - Enregistré dans la table `Appel`, une ligne par élève et par séance. Pas de ligne : `APPEL_NON_FAIT`. `present` à faux : `ELEVE_ABSENT`.
+- Chaque glissement d'interrupteur enregistre tout de suite la ligne (Server Action), sans bouton « valider l'appel ». Interrupteur à droite : `present` vrai ; ramené à gauche : `present` faux. Jamais touché : pas de ligne.
+- Le QR code est projeté pendant l'appel : un élève peut déjà scanner et arriver sur la page du code, mais il ne connaît pas encore le code. S'il en tape un avant d'être marqué, il reçoit `APPEL_NON_FAIT` (« Attends que ton formateur te marque présent. »).
+- « Afficher le code » n'est actif que quand chaque élève a été marqué présent ou absent. Il ne change rien en base : le flux SSE envoie le code dès le début, et c'est l'écran qui le cache dans les cases vides tant que le bouton n'a pas été cliqué. Après un rechargement de la page, le bouton est à recliquer.
 - Le formateur peut corriger l'appel tant que les signatures sont ouvertes. Un élève arrivé dans les 15 minutes signe une fois marqué présent (EF-63).
 - **Proposé :** pour passer à « absent » un élève qui a déjà signé, le formateur retire d'abord sa signature, avec un motif (EF-45). Sinon l'appel et la signature se contrediraient.
 
