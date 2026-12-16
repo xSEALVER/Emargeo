@@ -1,6 +1,6 @@
 # app/api/presences/
 
-Le cœur de l'émargement. **Responsables :** Eric pour les routes, Kandyss pour les règles. **Exigences :** EF-21 à EF-27, EF-29, EF-43, EF-55, EF-58.
+Le cœur de l'émargement. **Responsables :** Eric pour les routes, Kandyss pour les règles. **Exigences :** EF-21 à EF-27, EF-29, EF-43, EF-55, EF-58, EF-67.
 
 ## Fichiers prévus
 - `code/route.ts` : `POST /api/presences/code`
@@ -17,8 +17,8 @@ Le cœur de l'émargement. **Responsables :** Eric pour les routes, Kandyss pour
 ## `POST /api/presences`
 1. Refaire les contrôles 1 à 3 : la situation a pu changer depuis le code; un élève marqué absent ne peut pas signer.
 2. Essai réussi depuis moins de 3 minutes, lu dans `CodeAttempt` (EF-24).
-3. Signature non vide et de taille acceptée (EF-27, EQ-11).
-4. Créer la présence et sa ligne `PresenceLog` dans une même transaction.
+3. Soit `signature` non vide et de taille acceptée (EF-27, EQ-11), soit `reutiliser` : reprendre la dernière signature dessinée par l'étudiant lui-même, jamais une signature faite par le formateur (EF-65, EF-67). Aucune : `AUCUNE_SIGNATURE`.
+4. Créer la présence (marquée réutilisée si besoin) et sa ligne `PresenceLog` dans une même transaction.
 
 ## Règles
 - Le serveur ne croit jamais le navigateur sur l'identité ni l'heure. On prend l'étudiant dans sa session de connexion et l'heure sur le serveur. Sinon, un élève pourrait signer à la place d'un autre ou changer l'heure de sa signature.

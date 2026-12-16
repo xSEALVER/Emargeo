@@ -16,7 +16,7 @@
 | [app/admin/](app/admin/index.md) | Super admin : écoles, formateurs, étudiants, matières | Eric |
 | [app/mot-de-passe/](app/mot-de-passe/index.md) | Changement du mot de passe temporaire | Eric |
 | [app/formateur/](app/formateur/index.md) | Séances, classes, comptes étudiants | Kandyss |
-| [app/etudiant/](app/etudiant/index.md) | Scan, code, signature, historique | Eric |
+| [app/etudiant/](app/etudiant/index.md) | Scan, code, signature d'artiste, historique et points bonus | Eric |
 | [app/api/](app/api/index.md) | Routes HTTP | selon la route |
 | [components/](components/index.md) | Composants d'interface | selon le sous-dossier |
 | [lib/](lib/index.md) | Logique métier, sécurité, accès à la base | selon le fichier |
@@ -45,6 +45,8 @@ page ou route (app/)  ->  service (lib/services/)  ->  base (Prisma)
 | Fermeture, retrait d'une présence | `app/formateur/seances/`, `lib/services/` |
 | Classes, inscriptions, comptes étudiants | `app/formateur/classes/`, `app/formateur/etudiants/`, `app/admin/etudiants/` |
 | Base de données, démonstration | `prisma/` |
+| Signature d'artiste (couleurs, gomme, réutiliser) | `app/etudiant/seances/`, `components/etudiant/`, `app/api/presences/` |
+| Appréciation et points bonus | `app/formateur/seances/[sessionId]/`, `lib/services/presences.ts`, `lib/rules/` |
 
 ## Fichiers à la racine
 Démarrage et commandes : voir [README.md](README.md).
@@ -64,4 +66,5 @@ Démarrage et commandes : voir [README.md](README.md).
 - **Mot de passe temporaire** (EF-60) : changement obligatoire à la première connexion, dans [app/mot-de-passe/](app/mot-de-passe/index.md).
 - **Super admin** (EF-61) : il crée aussi des comptes étudiants, dans [app/admin/etudiants/](app/admin/etudiants/index.md).
 - **Identifiants et hachage** : écrits par Eric, utilisés par les deux.
+- **Signature d'artiste** (EF-66 à EF-69) : le centre forme aux arts (2D, 3D, peinture...). L'élève dessine sa signature avec 5 couleurs, une gomme et un retour arrière, ou réutilise la précédente. Le formateur apprécie les nouveaux dessins : +1 point bonus. Écran étudiant : Eric. Appréciation, schéma, CSV : Kandyss.
 

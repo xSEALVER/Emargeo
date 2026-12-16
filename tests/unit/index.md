@@ -9,3 +9,5 @@
 - Présences : un élève marqué absent à l'appel ne peut pas signer ni devenir présent; un élève marqué présent peut signer (EF-58).
 - Absents : séance à venir, ouverte, terminée, présence retirée (EF-59).
 - Identifiants : accents, majuscules, homonymes (EF-40).
+- Appréciation : acceptée pour une signature dessinée; refusée si réutilisée, faite par le formateur ou retirée (EF-68).
+- Points bonus : total des présences appréciées, une présence retirée ne compte plus (EF-69).

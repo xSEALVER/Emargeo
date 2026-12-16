@@ -5,7 +5,7 @@ Tout changement passe par une Pull Request approuvée par l'équipe.
 Rendu : jeudi 17 décembre 2026, 13 h.
 
 ## Contexte
-Un centre regroupe plusieurs écoles (Paris, Lyon, Lille...). On y enseigne des matières (français, anglais, mathématiques...). Une classe suit plusieurs matières, avec un formateur différent selon la matière. Une **séance** est un cours d'une matière, pour une classe, à une date et une heure données.
+Un centre de formations artistiques regroupe plusieurs écoles (Paris, Lyon, Lille...). On y enseigne des matières artistiques (2D, 3D, peinture, dessin, sculpture...). Une classe suit plusieurs matières, avec un formateur différent selon la matière. Une **séance** est un cours d'une matière, pour une classe, à une date et une heure données.
 
 Vocabulaire : « séance » = le cours ; « connexion » = l'identification d'un utilisateur. Dans le code, la séance s'appelle `Session`.
 
@@ -13,8 +13,8 @@ Vocabulaire : « séance » = le cours ; « connexion » = l'identification d'un
 Next.js (App Router) et TypeScript, Tailwind CSS et shadcn/ui, PostgreSQL et Prisma, Auth.js, SSE, `qrcode`, `@yudiel/react-qr-scanner`, `react-signature-canvas`, Vitest et Playwright, Docker Compose (services `app` et `db`), GitHub Actions.
 
 ## Répartition
-- **Kandyss** : schéma Prisma, côté formateur (séances, classes, inscriptions, comptes étudiants, appel, QR code, code à 6 chiffres, fermeture, suivi en direct, retrait d'une présence, export CSV), `lib/qr-token.ts` et `lib/session-code.ts`, tests Vitest de ces parties.
-- **Eric** : connexion et rôles (Auth.js), écrans du super admin (écoles, formateurs, étudiants, matières), changement du mot de passe temporaire, génération des identifiants et hachage, Docker, CI, côté étudiant complet (écrans, scan, saisie du code, signature, historique), routes `/api/presences/code` et `/api/presences`, tests Playwright, mise en ligne.
+- **Kandyss** : schéma Prisma, côté formateur (séances, classes, inscriptions, comptes étudiants, appel, QR code, code à 6 chiffres, fermeture, suivi en direct, retrait d'une présence, appréciation des signatures et point bonus, export CSV), `lib/qr-token.ts` et `lib/session-code.ts`, tests Vitest de ces parties.
+- **Eric** : connexion et rôles (Auth.js), écrans du super admin (écoles, formateurs, étudiants, matières), changement du mot de passe temporaire, génération des identifiants et hachage, Docker, CI, côté étudiant complet (écrans, scan, saisie du code, signature d'artiste avec ses outils de dessin et la réutilisation, historique avec les points bonus), routes `/api/presences/code` et `/api/presences`, tests Playwright, mise en ligne.
 - **Ordre** : Kandyss livre le schéma mardi matin, puis Eric branche l'authentification dessus. Eric utilise de fausses versions de `verifyToken` et `verifyCode` jusqu'à la livraison des vraies.
 
 ## Écoles
@@ -28,7 +28,7 @@ Next.js (App Router) et TypeScript, Tailwind CSS et shadcn/ui, PostgreSQL et Pri
 - **EF-03** Un étudiant n'accède pas aux fonctions formateur, et inversement.
 - **EF-51** Le super admin crée, modifie et rattache les formateurs à une école. Le formateur ne choisit pas son école.
 - **EF-54** Le super admin voit toutes les écoles. Il ne signe pas et ne crée pas de séance.
-- **EF-56** Le super admin gère la liste des matières (français, anglais, mathématiques...).
+- **EF-56** Le super admin gère la liste des matières (2D, 3D, peinture, dessin, sculpture...).
 
 ## Formateur (Kandyss)
 - **EF-10** Le formateur crée une séance avec un titre, une matière, une classe de son école, un début et une fin.
@@ -55,12 +55,19 @@ Next.js (App Router) et TypeScript, Tailwind CSS et shadcn/ui, PostgreSQL et Pri
 - **EF-22** Mauvais code : une animation originale de refus s'affiche (thème à choisir avec Eric) avec le message « Ce code n'est pas le bon. Vérifie au tableau, ou va voir ton formateur. »
 - **EF-23** Au-delà de 5 essais par minute, les essais sont refusés.
 - **EF-24** Après un code accepté, l'étudiant a 3 min pour signer.
-- **EF-25** Il signe au doigt. L'heure enregistrée est celle du serveur.
+- **EF-25** Il signe au doigt, avec les outils de dessin d'EF-66, ou réutilise sa signature (EF-67). L'heure enregistrée est celle du serveur.
 - **EF-26** Une seule signature par étudiant et par séance.
 - **EF-27** Une signature vide est refusée.
 - **EF-62** Une fois la signature enregistrée, un écran de confirmation affiche « Ta présence est enregistrée. Tu peux suivre ton cours. »
 - **EF-28** Il consulte l'historique de ses présences et absences.
 - **EF-29** QR invalide ou d'une autre séance, signatures fermées, trop tard ou déjà signé : un message clair l'explique.
+
+## Signature d'artiste (écran étudiant : Eric ; appréciation : Kandyss)
+Les étudiants sont en formation artistique : la signature est une signature d'artiste, pas un simple paraphe.
+- **EF-66** Au-dessus de la zone de signature, 5 ronds de couleur : un appui choisit la couleur du trait (noir par défaut). L'écran propose aussi une gomme et une flèche retour qui annule le dernier trait. La zone invite l'étudiant à dessiner sa signature d'artiste.
+- **EF-67** Un étudiant qui a déjà signé une séance peut réutiliser sa dernière signature en un appui, au lieu de dessiner. Le serveur reprend lui-même cette image : la dernière dessinée par l'étudiant, jamais une signature faite par le formateur (EF-65). La présence est marquée « réutilisée ».
+- **EF-68** Le formateur propriétaire voit les signatures de sa séance sur un écran non projeté et peut en apprécier une : l'élève gagne 1 point bonus, qui montre qu'il est appliqué. Seule une signature dessinée pendant la séance peut être appréciée, donc ni une signature réutilisée, ni une signature faite par le formateur (EF-65), ni une présence retirée. Le formateur peut annuler son appréciation. Le retrait de la présence (EF-45) retire aussi le point.
+- **EF-69** L'étudiant voit dans son historique les séances où sa signature a été appréciée, et son total de points bonus. L'export CSV (EF-15) indique pour chaque élève si sa signature est réutilisée et si elle est appréciée.
 
 ## Qualité et livraison
 - **EQ-01** Les écrans étudiants sont utilisables sur téléphone, avec de gros boutons et peu de saisie.
@@ -84,6 +91,7 @@ Next.js (App Router) et TypeScript, Tailwind CSS et shadcn/ui, PostgreSQL et Pri
 6. **E-mail** : conservé dans le profil (unique), mais non utilisé pour se connecter.
 7. **Retard** : au-delà de 15 minutes après le début, c'est une absence. Pas de statut « en retard ». L'élève revient à la pause, mais reste absent pour la séance.
 8. **Panne de téléphone** : le formateur peut signer à la place d'un élève présent, avec un motif.
+9. **Signature d'artiste** : couleurs, gomme et retour arrière pour dessiner. Réutiliser sa signature reste possible pour aller vite, mais seul un nouveau dessin peut être apprécié par le formateur et rapporter 1 point bonus. C'est ce qui pousse les élèves à dessiner.
 
 ## Exigences issues des décisions
 - **EF-40** Identifiant unique de la forme `prenom.nom` (accents retirés, minuscules). En cas d'homonyme, ajouter un numéro (`marie.dupont2`).

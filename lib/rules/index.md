@@ -9,6 +9,8 @@ Règles métier pures : ni base, ni réseau, ni horloge (l'heure est un paramèt
 | Absent : inscrit, sans présence, une fois les signatures terminées; un élève marqué absent ne peut pas signer pour changer ce statut | EF-58, EF-59 |
 | Au plus 5 essais par minute | EF-23 |
 | 3 minutes pour signer après un code accepté | EF-24 |
+| Appréciable : présence non retirée, signature dessinée par l'étudiant pendant la séance (ni réutilisée, ni faite par le formateur) | EF-68 |
+| Points bonus : nombre de présences appréciées et non retirées, calculé, jamais stocké | EF-68, EF-69 |
 
 ## Règles
 - Ces durées sont écrites une seule fois, ici.
