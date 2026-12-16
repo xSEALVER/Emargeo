@@ -3,7 +3,7 @@
 **Responsable :** à deux.
 
 ## Contenu prévu
-- `CONTRAT.md` (proposé) : le contrat d'interface cité dans EXIGENCES.md. **Il reste à écrire et à valider à deux avant de coder.**
+- `CONTRAT.md` (proposé) : le contrat d'interface cité dans EXIGENCES.md.**
 
 ## Ce que le contrat doit fixer
 - `verifyToken` et `verifyCode` : paramètres et valeur de retour. Eric code avec de fausses versions en attendant celles de Kandyss, les signatures doivent donc être identiques.

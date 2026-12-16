@@ -142,7 +142,6 @@ model PresenceLog {
   @@index([sessionId, at])
 }
 
-// Essais de code (limite de 3 par minute, stockée en base) : EF-23, EQ-06
 model CodeAttempt {
   id        String   @id @default(cuid())
   sessionId String
