@@ -7,7 +7,7 @@ Source : [EXIGENCES.md](EXIGENCES.md). En cas de contradiction, EXIGENCES.md a r
 
 | Persona | Rôle dans l'application | Achète ? | Utilise ? | Appareil principal | Fréquence |
 |---|---|---|---|---|---|
-| Manon, directrice du centre | aucun (ou SUPER_ADMIN) | **Oui, décideuse** | Peu | Ordinateur | Ponctuelle |
+| Manon, directrice du centre | aucun | **Oui, décideuse** | Peu | Ordinateur | Ponctuelle |
 | Alex, responsable administratif | SUPER_ADMIN | Prescripteur | Oui | Ordinateur | Hebdomadaire |
 | Sophie, formatrice | FORMATEUR | Non | **Oui, tous les jours** | Ordinateur + vidéoprojecteur | Plusieurs fois par jour |
 | Martin, formateur | FORMATEUR | Non | **Oui, tous les jours** | Ordinateur + vidéoprojecteur | Plusieurs fois par jour |
@@ -53,7 +53,7 @@ Emargeo est vendu à un **centre de formation qui regroupe plusieurs écoles** (
 
 ### Sophie, 41 ans : formatrice (FORMATEUR)
 
-> « J'ai 3 minutes en début de cours pour faire l'appel. Après, je veux enseigner. »
+> « J'ai quelque minutes en début de cours pour faire l'appel. C'est tout. Après, je veux enseigner. »
 
 - **Contexte :** rattachée à une seule école celle de Paris, enseigne plusieurs matières à plusieurs classes (EF-52). Peut créer des classes et y inscrire des étudiants de son école (EF-57, EF-42).
 - **Parcours clé, en début de cours :**
@@ -77,7 +77,7 @@ Emargeo est vendu à un **centre de formation qui regroupe plusieurs écoles** (
 
 ### Martin, 35 ans : formatrice (FORMATEUR)
 
-> « J'ai 3 minutes en début de cours pour faire l'appel. Après, je veux enseigner. »
+> « J'ai 3 minutes top chrono pour l'appel. Après, j'enseigner. »
 
 - **Contexte :** rattachée à une seule école celle de Lille, enseigne plusieurs matières à plusieurs classes (EF-52). Peut créer des classes et y inscrire des étudiants de son école (EF-57, EF-42).
 - **Parcours clé, en début de cours :**
