@@ -15,3 +15,6 @@ playwright-report/
 
 .DS_Store
 *.log
+
+# métadonnées Windows des fichiers téléchargés
+*Zone.Identifier

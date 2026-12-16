@@ -20,6 +20,7 @@
 | [app/api/](app/api/index.md) | Routes HTTP | selon la route |
 | [components/](components/index.md) | Composants d'interface | selon le sous-dossier |
 | [lib/](lib/index.md) | Logique métier, sécurité, accès à la base | selon le fichier |
+| [public/camarades/](components/formateur/camarades/index.md) | Images des personnages (camarades) | Kandyss |
 | [prisma/](prisma/index.md) | Schéma, migrations, données de démonstration | Kandyss |
 | [tests/](tests/index.md) | Vitest et Playwright | selon la partie testée |
 | [.github/workflows/](.github/workflows/index.md) | CI | Eric |
@@ -46,6 +47,7 @@ page ou route (app/)  ->  service (lib/services/)  ->  base (Prisma)
 | Classes, inscriptions, comptes étudiants | `app/formateur/classes/`, `app/formateur/etudiants/`, `app/admin/etudiants/` |
 | Base de données, démonstration | `prisma/` |
 | Signature d'artiste (couleurs, gomme, réutiliser) | `app/etudiant/seances/`, `components/etudiant/`, `app/api/presences/` |
+| Camarades animés, limite de 10 élèves | `components/formateur/camarades/`, `app/formateur/classes/`, `lib/rules/` |
 | Appréciation et points bonus | `app/formateur/seances/[sessionId]/`, `lib/services/presences.ts`, `lib/rules/` |
 
 ## Fichiers à la racine
@@ -67,4 +69,4 @@ Démarrage et commandes : voir [README.md](README.md).
 - **Super admin** (EF-61) : il crée aussi des comptes étudiants, dans [app/admin/etudiants/](app/admin/etudiants/index.md).
 - **Identifiants et hachage** : écrits par Eric, utilisés par les deux.
 - **Signature d'artiste** (EF-66 à EF-69) : le centre forme aux arts (2D, 3D, peinture...). L'élève dessine sa signature avec 5 couleurs, une gomme et un retour arrière, ou réutilise la précédente. Le formateur apprécie les nouveaux dessins : +1 point bonus. Écran étudiant : Eric. Appréciation, schéma, CSV : Kandyss.
-
+- **Camarades** (EF-70, EF-71) : au plus 10 élèves par classe. Chaque élève présent fait apparaître un personnage qui se promène en bas de l'écran du formateur, pendant l'appel et sur l'écran du QR code. Images dans `public/camarades/`, description dans [components/formateur/camarades/](components/formateur/camarades/index.md).

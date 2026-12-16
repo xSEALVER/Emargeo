@@ -74,6 +74,7 @@ Emargeo est vendu à un **centre de formations artistiques qui regroupe plusieur
 - liste en direct claire : qui a signé, qui manque ;
 - actions sensibles (fermer, retirer une signature) protégées par une confirmation, motif obligatoire pour le retrait ;
 - l'écran projeté ne doit afficher aucune donnée personnelle inutile ;
+- camarades : un petit personnage par élève présent se promène en bas de l'écran pendant l'appel et la projection, avec seulement le prénom (EF-71) ;
 - galerie des signatures sur un écran séparé, non projeté : un clic pour apprécier, un clic pour annuler, mention « réutilisée » visible.
 
 
@@ -100,6 +101,7 @@ Emargeo est vendu à un **centre de formations artistiques qui regroupe plusieur
 - liste en direct claire : qui a signé, qui manque ;
 - actions sensibles (fermer, retirer une signature) protégées par une confirmation, motif obligatoire pour le retrait ;
 - l'écran projeté ne doit afficher aucune donnée personnelle inutile ;
+- camarades : un petit personnage par élève présent se promène en bas de l'écran pendant l'appel et la projection, avec seulement le prénom (EF-71) ;
 - galerie des signatures sur un écran séparé, non projeté : un clic pour apprécier, un clic pour annuler, mention « réutilisée » visible.
 
 

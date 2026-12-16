@@ -10,8 +10,10 @@ Règles métier pures : ni base, ni réseau, ni horloge (l'heure est un paramèt
 | Au plus 5 essais par minute | EF-23 |
 | 3 minutes pour signer après un code accepté | EF-24 |
 | Appréciable : présence non retirée, signature dessinée par l'étudiant pendant la séance (ni réutilisée, ni faite par le formateur) | EF-68 |
+| Au plus 10 élèves inscrits par classe | EF-70 |
+| Camarade d'un élève : tirage à partir de l'identifiant de la séance, stable pendant la séance, différent d'une séance à l'autre, jamais le même pour deux élèves de la séance | EF-71 |
 | Points bonus : nombre de présences appréciées et non retirées, calculé, jamais stocké | EF-68, EF-69 |
 
 ## Règles
-- Ces durées sont écrites une seule fois, ici.
+- Ces durées et limites (10 élèves) sont écrites une seule fois, ici.
 - Aucun statut « en retard » (décision 7).

@@ -1,6 +1,6 @@
 # app/formateur/seances/[sessionId]/
 
-L'écran projeté et le pilotage d'une séance. **Responsable :** Kandyss. **Exigences :** EF-11 à EF-15, EF-44, EF-45, EF-58, EF-59, EF-63 à EF-65, EF-68.
+L'écran projeté et le pilotage d'une séance. **Responsable :** Kandyss. **Exigences :** EF-11 à EF-15, EF-44, EF-45, EF-58, EF-59, EF-63 à EF-65, EF-68, EF-71.
 
 ## Fichiers prévus
 - `page.tsx` : QR code, code à 6 chiffres, liste des présents et des absents.
@@ -8,7 +8,7 @@ L'écran projeté et le pilotage d'une séance. **Responsable :** Kandyss. **Exi
 - `actions.ts` : enregistrer et corriger l'appel, fermer les signatures, retirer une présence, signer à la place d'un élève, apprécier une signature ou annuler l'appréciation.
 
 ## Déroulé
-1. Avant d'ouvrir les signatures, le formateur marque chaque élève présent ou absent et valide l'appel (EF-58).
+1. Avant d'ouvrir les signatures, le formateur marque chaque élève présent ou absent et valide l'appel (EF-58). À chaque élève marqué présent, son camarade apparaît et se promène en bas de l'écran ; il reste affiché sur l'écran du QR code (EF-71, voir [components/formateur/camarades/](../../../../components/formateur/camarades/index.md)).
 2. Après validation de l'appel, le QR code de la séance et le code à 6 chiffres sont affichés ensemble. Avec le QR code en haut et les 6 chiffres en bas.
 3. Le QR code reste identique pendant toute la séance (EF-11). Le code change toutes les 35 s par contre (EF-12).
 4. Seuls les élèves marqués présents à l'appel peuvent scanner, saisir le bon code et signer. Un élève marqué absent reste absent, même s'il reçoit le QR code et le code d'un de ses camarades. La liste se met à jour par SSE (Server-Sent Events) (EF-13), via [app/api/sessions/](../../../api/sessions/index.md).

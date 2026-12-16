@@ -7,7 +7,7 @@ Un fichier par domaine : requêtes Prisma et transactions. Noms de fichiers **pr
 | `ecoles.ts` | Écoles | Eric |
 | `formateurs.ts` | Comptes formateurs | Eric |
 | `matieres.ts` | Matières | Eric |
-| `classes.ts` | Classes et inscriptions | Kandyss |
+| `classes.ts` | Classes et inscriptions, limite de 10 élèves (EF-70) | Kandyss |
 | `etudiants.ts` | Comptes étudiants, utilisé aussi par l'écran du super admin | Kandyss |
 | `sessions.ts` | Séances, fermeture | Kandyss |
 | `presences.ts` | Appel, retrait, signature par le formateur, liste, absents, appréciation (EF-68) | Kandyss |
