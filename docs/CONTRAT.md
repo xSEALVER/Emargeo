@@ -91,9 +91,9 @@ event: code
 data: { "code": "482913", "expireLe": "2026-12-17T09:00:35Z" }
 
 event: presences
-data: [ { "studentId": "cm4x8…", "name": "Léa Martin", "signedAt": "2026-12-17T09:03:12Z" } ]
+data: [ { "studentId": "cm4x8…", "name": "Léa Martin", "present": true, "camarade": "camarade_7.png", "signedAt": "2026-12-17T09:03:12Z" } ]
 ```
-`signedAt` vaut `null` tant que l'élève n'a pas signé. Les signatures ne sont pas envoyées, car l'écran est projeté.
+`signedAt` vaut `null` tant que l'élève n'a pas signé. `present` reprend l'appel, et `camarade` est l'image du personnage de l'élève pour cette séance (EF-71, **proposé**). Un camarade s'affiche pour chaque élève dont `present` est vrai. Les signatures ne sont pas envoyées, car l'écran est projeté.
 
 L'appel, la fermeture, le retrait d'une présence et l'appréciation passent par des Server Actions, pas par une route.
 

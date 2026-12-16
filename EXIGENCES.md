@@ -5,7 +5,7 @@ Tout changement passe par une Pull Request approuvée par l'équipe.
 Rendu : jeudi 17 décembre 2026, 13 h.
 
 ## Contexte
-Un centre de formations artistiques regroupe plusieurs écoles (Paris, Lyon, Lille...). On y enseigne des matières artistiques (2D, 3D, peinture, dessin, sculpture...). Une classe suit plusieurs matières, avec un formateur différent selon la matière. Une **séance** est un cours d'une matière, pour une classe, à une date et une heure données.
+Un centre de formations artistiques regroupe plusieurs écoles (Paris, Lyon, Lille...). On y enseigne des matières artistiques (2D, 3D, peinture, dessin, sculpture...). Une classe compte au plus 10 élèves et suit plusieurs matières, avec un formateur différent selon la matière. Une **séance** est un cours d'une matière, pour une classe, à une date et une heure données.
 
 Vocabulaire : « séance » = le cours ; « connexion » = l'identification d'un utilisateur. Dans le code, la séance s'appelle `Session`.
 
@@ -13,7 +13,7 @@ Vocabulaire : « séance » = le cours ; « connexion » = l'identification d'un
 Next.js (App Router) et TypeScript, Tailwind CSS et shadcn/ui, PostgreSQL et Prisma, Auth.js, SSE, `qrcode`, `@yudiel/react-qr-scanner`, `react-signature-canvas`, Vitest et Playwright, Docker Compose (services `app` et `db`), GitHub Actions.
 
 ## Répartition
-- **Kandyss** : schéma Prisma, côté formateur (séances, classes, inscriptions, comptes étudiants, appel, QR code, code à 6 chiffres, fermeture, suivi en direct, retrait d'une présence, appréciation des signatures et point bonus, export CSV), `lib/qr-token.ts` et `lib/session-code.ts`, tests Vitest de ces parties.
+- **Kandyss** : schéma Prisma, côté formateur (séances, classes, inscriptions, comptes étudiants, appel, QR code, code à 6 chiffres, fermeture, suivi en direct, retrait d'une présence, appréciation des signatures et point bonus, camarades animés, limite de 10 élèves par classe, export CSV), `lib/qr-token.ts` et `lib/session-code.ts`, tests Vitest de ces parties.
 - **Eric** : connexion et rôles (Auth.js), écrans du super admin (écoles, formateurs, étudiants, matières), changement du mot de passe temporaire, génération des identifiants et hachage, Docker, CI, côté étudiant complet (écrans, scan, saisie du code, signature d'artiste avec ses outils de dessin et la réutilisation, historique avec les points bonus), routes `/api/presences/code` et `/api/presences`, tests Playwright, mise en ligne.
 - **Ordre** : Kandyss livre le schéma mardi matin, puis Eric branche l'authentification dessus. Eric utilise de fausses versions de `verifyToken` et `verifyCode` jusqu'à la livraison des vraies.
 
@@ -40,6 +40,8 @@ Next.js (App Router) et TypeScript, Tailwind CSS et shadcn/ui, PostgreSQL et Pri
 - **EF-52** Un formateur reste dans une seule école, mais enseigne à plusieurs classes et plusieurs matières.
 - **EF-53** Une classe peut avoir plusieurs formateurs (un par matière). Chaque séance appartient à une classe.
 - **EF-57** Tout formateur d'une école crée des classes dans son école et y inscrit des étudiants de son école.
+- **EF-70** Une classe compte au plus 10 élèves inscrits. Moins, c'est possible ; l'inscription d'un 11e élève est refusée avec un message clair (formulaire et import CSV d'EF-50).
+- **EF-71** Camarades : pendant l'appel puis sur l'écran du QR code, chaque élève marqué présent fait apparaître un petit personnage qui se promène de gauche à droite en bas de l'écran, avec son prénom au-dessus de la tête (étiquette arrondie, fond blanc, texte noir). Un élève corrigé en absent fait disparaître le sien. Le personnage d'un élève change à chaque séance, reste le même pendant la séance, et deux élèves d'une même séance n'ont jamais le même.
 
 ## Présences (Kandyss pour les règles, Eric pour l'API de signature)
 - **EF-55** On peut signer à partir du début de la séance et jusqu'à 15 minutes après, ou jusqu'à la fermeture par le formateur si elle arrive avant. Au-delà, la signature est refusée et l'étudiant est absent. Aucun statut « en retard » n'existe.
@@ -92,6 +94,7 @@ Les étudiants sont en formation artistique : la signature est une signature d'a
 7. **Retard** : au-delà de 15 minutes après le début, c'est une absence. Pas de statut « en retard ». L'élève revient à la pause, mais reste absent pour la séance.
 8. **Panne de téléphone** : le formateur peut signer à la place d'un élève présent, avec un motif.
 9. **Signature d'artiste** : couleurs, gomme et retour arrière pour dessiner. Réutiliser sa signature reste possible pour aller vite, mais seul un nouveau dessin peut être apprécié par le formateur et rapporter 1 point bonus. C'est ce qui pousse les élèves à dessiner.
+10. **Camarades** : un petit personnage par élève présent se promène en bas de l'écran du formateur, pendant l'appel et sur l'écran du QR code. Au moins 15 personnages, pour des classes de 10 élèves au plus.
 
 ## Exigences issues des décisions
 - **EF-40** Identifiant unique de la forme `prenom.nom` (accents retirés, minuscules). En cas d'homonyme, ajouter un numéro (`marie.dupont2`).
