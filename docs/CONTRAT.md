@@ -144,7 +144,7 @@ Toujours la même forme :
 - Pas de date limite : le formateur peut apprécier après la fermeture des signatures.
 - Le retrait de la présence (EF-45) vide l'appréciation. Après une resignature, la nouvelle signature peut à nouveau être appréciée.
 - 1 signature appréciée = 1 point. Le total d'un étudiant est le nombre de ses présences appréciées et non retirées : il est calculé, jamais stocké.
-- Champs proposés sur `Presence` : `reused Boolean @default(false)` et `appreciatedAt DateTime?` (vide = non appréciée). À valider à deux avant de toucher au schéma.
+- Champs sur `Presence` (dans le schéma) : `reused Boolean @default(false)` et `appreciatedAt DateTime?` (vide = non appréciée).
 
 ## 10. Retard (EF-64)
 Pas de statut « en retard ». Après 15 minutes, l'élève reçoit `TROP_TARD` et reste absent pour la séance, même s'il revient à la pause.

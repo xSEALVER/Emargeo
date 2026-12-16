@@ -14,8 +14,25 @@
 - Le seed crée des séances proches de l'heure de lancement : on ne peut signer que pendant 15 minutes, une date fixe rendrait la démo impossible.
 - Le seed crée des matières artistiques (2D, 3D, peinture, dessin, sculpture), et quelques présences passées, dont des signatures appréciées, pour montrer les points bonus dans la démo.
 
-## Changements proposés (signature d'artiste)
-À valider à deux avant de modifier `schema.prisma` :
+## Signature d'artiste
+Validé à deux, présent dès la migration `init` :
 - `Presence.reused Boolean @default(false)` : signature reprise d'une séance précédente (EF-67).
 - `Presence.appreciatedAt DateTime?` : vide = non appréciée ; rempli = 1 point bonus (EF-68).
 - Aucun total stocké : les points sont comptés à la demande.
+
+## Comptes de démonstration
+Mot de passe de tous les comptes : `demo1234`.
+
+| Identifiant | Rôle | École |
+|---|---|---|
+| `alex.durand` | SUPER_ADMIN | aucune |
+| `sophie.bernard` | FORMATEUR | Paris (Illustration 1, Animation 3D 2) |
+| `martin.leroy` | FORMATEUR | Lille (Peinture 1) |
+| `lucas.moreau`, `lola.petit`, `hugo.lambert`, `ines.garcia` | ETUDIANT | Paris, Illustration 1 (Lucas aussi en Animation 3D 2) |
+| `nina.roux` | ETUDIANT | Paris, mot de passe temporaire (EF-60) |
+| `theo.fournier`, `jade.mercier` | ETUDIANT | Paris, Animation 3D 2 |
+| `emma.blanc`, `noah.faure`, `chloe.girard` | ETUDIANT | Lille, Peinture 1 |
+
+Séances : une en cours par formateur, qui démarre au lancement et reste ouverte aux signatures 15 minutes ; trois d'hier, fermées, avec appel, présences, une signature réutilisée, une signature faite par le formateur et des signatures appréciées ; une demain à 9 h. Les séances en cours et à venir repartent de zéro à chaque lancement.
+
+Le hachage utilise `bcryptjs` dans le seed, en attendant `lib/password.ts` (Eric).
