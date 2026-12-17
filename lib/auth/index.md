@@ -8,7 +8,7 @@
 | `seances.ts` | Propriétaire de la séance, inscrit à la classe |
 | `auth.ts` | Configuration d'Auth.js |
 | `duree.ts` | Déconnexion 15 minutes après avoir quitté le site |
-| `credentials.ts` | Vérification de l'identifiant et du mot de passe |
+| `credentials.ts` | Vérification de l'identifiant et du mot de passe ; blocage après 5 mots de passe faux d'affilée (**proposé**) |
 | `retour.ts` | Adresse sûre où revenir après la connexion |
 
 ## Utilisation

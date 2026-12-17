@@ -20,6 +20,10 @@ Validé à deux, présent dès la migration `init` :
 - `Presence.appreciatedAt DateTime?` : vide = non appréciée ; rempli = 1 point bonus (EF-68).
 - Aucun total stocké : les points sont comptés à la demande.
 
+## Blocage de la connexion (proposé, à valider à deux)
+- `User.failedLogins Int @default(0)` : mots de passe faux d'affilée. À 5, le compte est bloqué jusqu'au déblocage par le super admin (remise à 0).
+- Le seed remet les comptes de démo à 0 : un compte de démo bloqué est débloqué au prochain lancement.
+
 ## Comptes de démonstration
 Mot de passe de tous les comptes : `demo1234`.
 

@@ -6,7 +6,9 @@ import { CreerEcoleForm } from "@/components/admin/creer-ecole-form";
 import { Logo } from "@/components/Logo";
 import { LogoutButton } from "@/components/logout-button";
 import { requireRole } from "@/lib/auth/access";
-import { listerComptes } from "@/lib/services/comptes";
+import { Button } from "@/components/ui/button";
+import { estBloque, listerComptes } from "@/lib/services/comptes";
+import { debloquerCompteAction } from "./actions";
 import { listerEcoles } from "@/lib/services/ecoles";
 
 export const metadata: Metadata = { title: "Administration | Emargeo" };
@@ -56,7 +58,8 @@ export default async function AdminPage() {
                     <th className="py-2 pr-4 font-medium">Nom</th>
                     <th className="py-2 pr-4 font-medium">Identifiant</th>
                     <th className="py-2 pr-4 font-medium">Rôle</th>
-                    <th className="py-2 font-medium">École</th>
+                    <th className="py-2 pr-4 font-medium">École</th>
+                    <th className="py-2 font-medium">Connexion</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -69,7 +72,22 @@ export default async function AdminPage() {
                           {c.role === "FORMATEUR" ? "Formateur" : "Étudiant"}
                         </span>
                       </td>
-                      <td className="py-2.5 text-muted-foreground">{c.ecole?.name ?? "-"}</td>
+                      <td className="py-2.5 pr-4 text-muted-foreground">{c.ecole?.name ?? "-"}</td>
+                      <td className="py-2.5">
+                        {estBloque(c) ? (
+                          <form action={debloquerCompteAction} className="flex items-center gap-2">
+                            <input type="hidden" name="id" value={c.id} />
+                            <span className="rounded-full bg-destructive/10 px-2.5 py-0.5 text-sm text-destructive">
+                              Bloqué
+                            </span>
+                            <Button type="submit" size="sm" variant="outline" aria-label={`Débloquer ${c.name}`}>
+                              Débloquer
+                            </Button>
+                          </form>
+                        ) : (
+                          <span className="text-sm text-muted-foreground">Actif</span>
+                        )}
+                      </td>
                     </tr>
                   ))}
                 </tbody>

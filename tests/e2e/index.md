@@ -7,6 +7,7 @@
 2. L'étudiant, sur un écran de téléphone, scanne, saisit le code et signe.
 3. Le formateur voit la présence arriver en direct, ferme les signatures et exporte.
 4. Cas de refus : mauvais code, signatures fermées.
+5. Sécurité (`securite.spec.ts`) : en-têtes HTTP, compte bloqué après 5 mots de passe faux.
 
 ## À savoir
 - La caméra est difficile à simuler : ouvrir directement l'adresse contenue dans le QR code.

@@ -11,7 +11,7 @@ Espace du super admin. **Responsable :** Eric. **Exigences :** EF-51, EF-54, EF-
 
 ## Fichiers
 - `page.tsx` : accueil. Formulaire de création d'un compte formateur ou étudiant, avec son école (EF-51, EF-61), formulaire d'ajout d'une école (EF-30), et liste des comptes de toutes les écoles (EF-54).
-- `actions.ts` : Server Actions de création d'un compte (`lib/services/comptes.ts`) et d'une école (`lib/services/ecoles.ts`).
+- `actions.ts` : Server Actions de création d'un compte (`lib/services/comptes.ts`) et d'une école (`lib/services/ecoles.ts`), et déblocage d'un compte bloqué après 5 mots de passe faux (**proposé**).
 - `layout.tsx` (prévu) : navigation de l'espace.
 
 ## Règles
