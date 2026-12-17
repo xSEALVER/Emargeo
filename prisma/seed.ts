@@ -192,13 +192,12 @@ async function main() {
   const ids = new Map(SEANCES.map((s) => [s.cle, idSeance(s)]));
   const id = (s: Seance) => ids.get(s.cle)!;
 
-  // Ménage : les séances de démo d'un lancement précédent (autre jour, autre demi-journée,
-  // ou anciens identifiants « seed-… ») sont supprimées avec leurs présences (cascade).
+  // Ménage des anciennes séances au format « seed-… ». Les séances de démo plus récentes
+  // sont conservées pour que leurs URL restent valides après un redémarrage.
   await db.session.deleteMany({
     where: {
       formateurId: { in: FORMATEURS.map((f) => users.get(f.username)!) },
-      OR: [{ id: { startsWith: "seed-" } }, { title: { in: SEANCES.map((s) => s.title) } }],
-      id: { notIn: [...ids.values()] },
+      AND: [{ id: { startsWith: "seed-" } }, { id: { notIn: [...ids.values()] } }],
     },
   });
 

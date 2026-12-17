@@ -10,7 +10,7 @@
 ## Règles
 - Tout changement de schéma est validé à deux : l'autre partie en dépend.
 - `Session.ecoleId` répète l'école de la classe : le remplir depuis la classe, jamais depuis un formulaire.
-- Le seed peut être relancé sans créer de doublons, puisqu'il s'exécute au lancement de Docker.
+- Le seed peut être relancé sans créer de doublons, puisqu'il s'exécute au lancement de Docker. Les séances de démo précédentes restent en base afin que leurs URL continuent de fonctionner après un redémarrage.
 - Le seed crée des séances proches de l'heure de lancement : on ne peut signer que pendant 15 minutes, une date fixe rendrait la démo impossible.
 - Le seed crée des matières artistiques (2D, 3D, peinture, dessin, sculpture), et quelques présences passées, dont des signatures appréciées, pour montrer les points bonus dans la démo.
 
@@ -33,6 +33,6 @@ Mot de passe de tous les comptes : `demo1234`.
 | `theo.fournier`, `jade.mercier` | ETUDIANT | Paris, Animation 3D 2 |
 | `emma.blanc`, `noah.faure`, `chloe.girard` | ETUDIANT | Lille, Peinture 1 |
 
-Séances, avec des identifiants lisibles (`sophie-bernard-illustration-1-dessin-2026-12-17-matin`) : une en cours par formateur, qui démarre au lancement et reste ouverte aux signatures 15 minutes ; trois d'hier, fermées, avec appel, présences, une signature réutilisée, une signature faite par le formateur et des signatures appréciées ; une demain à 9 h. Les séances en cours et à venir repartent de zéro à chaque lancement.
+Séances, avec des identifiants lisibles (`sophie-bernard-illustration-1-dessin-2026-12-17-matin`) : une en cours par formateur, qui démarre au lancement et reste ouverte aux signatures 15 minutes ; trois d'hier, fermées, avec appel, présences, une signature réutilisée, une signature faite par le formateur et des signatures appréciées ; une demain à 9 h. Les séances de démo déjà créées restent en base pour préserver leurs liens ; les séances en cours et à venir définies par le seed repartent de zéro à chaque lancement où leur identifiant est identique.
 
 Le hachage utilise `bcryptjs` dans le seed, en attendant `lib/password.ts` (Eric).

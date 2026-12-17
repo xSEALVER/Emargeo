@@ -17,6 +17,7 @@ ENV NODE_ENV=production
 COPY --from=build /app/package.json /app/next.config.ts /app/tsconfig.json ./
 COPY --from=build /app/node_modules ./node_modules
 COPY --from=build --chown=node:node /app/.next ./.next
+COPY --from=build /app/public ./public
 # prisma/ et lib/ servent aux migrations et au seed, lancés au démarrage.
 COPY --from=build /app/prisma ./prisma
 COPY --from=build /app/lib ./lib

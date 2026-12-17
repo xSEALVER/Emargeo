@@ -1,5 +1,5 @@
 // Écran projeté d'une séance (EF-11, EF-12, EF-58) : liste d'appel, QR code et 6 cases du code.
-// Les camarades (EF-71) viendront s'ajouter en bas.
+// Les camarades (EF-71) se promènent en bas pour chaque élève présent.
 //
 // TODO (EF-44) : réserver au formateur propriétaire quand lib/auth (Eric) sera livré.
 import { headers } from "next/headers";
@@ -38,7 +38,7 @@ export default async function SeancePage({ params }: { params: Promise<{ session
   const url = `${protocole}://${hote}/etudiant/seances/${session.id}/code?token=${createToken(session.id)}`;
 
   return (
-    <main className="relative flex min-h-dvh flex-col items-center gap-6 p-6">
+    <main className="relative flex min-h-dvh flex-col items-center gap-6 p-6 pb-40">
       <Logo className="absolute top-5 left-6 text-2xl" />
       <header className="text-center">
         <h1 className="text-3xl font-bold">{session.title}</h1>
