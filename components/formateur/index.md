@@ -10,4 +10,4 @@
 - Dialogue de signature à la place d'un élève, avec motif obligatoire (EF-65).
 - Galerie des signatures d'artiste, non projetée, avec un bouton « Apprécier » (+1 point) et la mention « réutilisée » quand il le faut (EF-68).
 - [camarades/](camarades/index.md) : personnages qui se promènent en bas de l'écran pour chaque élève présent (EF-71).
-- Formulaires de séance, de classe et d'étudiant.
+- Formulaires de séance (fait : `CreerSeanceForm.tsx`, séance du jour), de classe et d'étudiant.

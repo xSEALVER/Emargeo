@@ -1,12 +1,33 @@
 import { describe, expect, it } from "vitest";
 import { cheminDepuisQr } from "@/lib/qr-lien";
 import { SIGNATURE_TAILLE_MAX } from "@/lib/rules/durees";
-import { etatAppelPourSigner, etatSignatures, signerAvant, tropDEssais } from "@/lib/rules/signature";
+import {
+  etatAppelPourSigner,
+  etatPourFormateur,
+  etatSignatures,
+  signerAvant,
+  tropDEssais,
+} from "@/lib/rules/signature";
 import { problemeImage } from "@/lib/signature-image";
 import { pngDataUrl, signaturePng, signatureVidePng } from "../support/png";
 
 const debut = new Date("2026-12-17T08:00:00Z"); // 9 h à Paris
 const min = (n: number) => new Date(debut.getTime() + n * 60_000);
+
+describe("état d'une séance sur l'accueil du formateur", () => {
+  const seance = { startsAt: debut, endsAt: min(240), signaturesClosedAt: null };
+
+  it("à venir, signatures ouvertes 15 minutes, en cours, puis terminée", () => {
+    expect(etatPourFormateur(seance, min(-1))).toBe("a-venir");
+    expect(etatPourFormateur(seance, min(0))).toBe("signatures-ouvertes");
+    expect(etatPourFormateur(seance, min(15))).toBe("en-cours");
+    expect(etatPourFormateur(seance, min(240))).toBe("terminee");
+  });
+
+  it("EF-14 : en cours dès que le formateur ferme les signatures", () => {
+    expect(etatPourFormateur({ ...seance, signaturesClosedAt: min(5) }, min(6))).toBe("en-cours");
+  });
+});
 
 describe("ouverture des signatures (EF-14, EF-55)", () => {
   const ouverte = { startsAt: debut, signaturesClosedAt: null };
