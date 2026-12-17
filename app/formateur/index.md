@@ -8,8 +8,9 @@ Espace du formateur. **Responsable :** Kandyss. **Exigences :** EF-10 à EF-15, 
 | [classes/](classes/index.md) | Classes et inscriptions |
 | [etudiants/](etudiants/index.md) | Comptes étudiants |
 
-## Fichiers prévus
-- `layout.tsx` : navigation de l'espace. `page.tsx` : accueil.
+## Fichiers
+- `page.tsx` : accueil, « Mes séances ». Les séances du formateur connecté : aujourd'hui, les 10 prochaines et les 10 dernières, avec leur état et le nombre de signatures. Un clic ouvre l'écran projeté.
+- `layout.tsx` (prévu) : navigation de l'espace.
 
 ## Règles
 - **École :** l'école vient toujours du compte connecté, jamais du formulaire (EF-32).

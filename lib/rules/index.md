@@ -14,6 +14,7 @@ Règles métier pures : ni base, ni réseau, ni horloge (l'heure est un paramèt
 | Un élève qui a signé ne passe pas en absent sans retrait de sa signature (`appel.ts`) | EF-45, EF-58 |
 | Au plus 10 élèves inscrits par classe | EF-70 |
 | Compte bloqué après 5 mots de passe faux d'affilée, jusqu'au déblocage par un admin (`durees.ts`, **proposé**) | |
+| Création d'une séance : heure de Paris convertie en UTC, horaires proposés selon la demi-journée, fin après le début (`creation-seance.ts`) | EF-10, EF-64, EQ-10 |
 | Identifiant lisible d'une séance : `formateur-classe-matiere-AAAA-MM-JJ-matin` ou `-apres-midi`, à l'heure de Paris (`id-seance.ts`) | EF-10, EF-64 |
 | Camarade d'un élève : tirage à partir de l'identifiant de la séance, stable pendant la séance, différent d'une séance à l'autre, jamais le même pour deux élèves de la séance | EF-71 |
 | Points bonus : nombre de présences appréciées et non retirées, calculé, jamais stocké | EF-68, EF-69 |

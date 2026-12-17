@@ -12,6 +12,7 @@ vi.mock("@/lib/auth/auth", () => ({
 const { marquerEleve, tousPresents, finirAppel } = await import("@/app/formateur/seances/[sessionId]/actions");
 const { GET: live } = await import("@/app/api/sessions/[sessionId]/live/route");
 const { default: SeancePage } = await import("@/app/formateur/seances/[sessionId]/page");
+const { creerSeanceAction } = await import("@/app/formateur/seances/actions");
 
 beforeAll(() => {
   process.env.QR_SECRET ??= TEST_QR_SECRET;
@@ -58,6 +59,22 @@ describe("EF-03, EF-44 : appel de la séance, réservé au formateur propriétai
     connecte.id = formateur.id;
     expect(await marquerEleve(seance.id, eleve.id, true)).toMatchObject({ ok: true });
     expect(await appelDe(seance.id)).toMatchObject([{ studentId: eleve.id, present: true }]);
+  });
+});
+
+describe("EF-03, EF-10 : création d'une séance, réservée au formateur", () => {
+  it("un élève est redirigé et aucune séance n'est créée", async () => {
+    const { eleve, seance } = await creerSeance(db, new Date());
+    connecte.id = eleve.id;
+    const form = new FormData();
+    for (const [k, v] of Object.entries({ titre: "Pirate", classeId: seance.classeId, matiereId: seance.matiereId })) {
+      form.set(k, v);
+    }
+    form.set("debut", "00:00");
+    form.set("fin", "23:59");
+
+    await expect(creerSeanceAction(null, form)).rejects.toMatchObject(redirection);
+    expect(await db.session.count({ where: { title: "Pirate", classeId: seance.classeId } })).toBe(0);
   });
 });
 

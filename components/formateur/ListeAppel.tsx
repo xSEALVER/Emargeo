@@ -22,8 +22,11 @@ export function ListeAppel({
   const tousPresents = liste.length > 0 && presents === liste.length;
 
   return (
-    <section aria-labelledby="titre-appel" className="flex w-full flex-col gap-4 rounded-2xl border-2 border-foreground bg-card p-5">
-      <header className="flex items-center justify-between gap-3">
+    <section
+      aria-labelledby="titre-appel"
+      className="flex w-full flex-col gap-4 rounded-2xl border-2 border-foreground bg-card p-4 sm:p-5"
+    >
+      <header className="flex flex-wrap items-center justify-between gap-3">
         <div>
           <h2 id="titre-appel" className="text-2xl font-bold">
             Appel
@@ -51,7 +54,7 @@ export function ListeAppel({
             <li
               key={l.studentId}
               className={cn(
-                "flex items-center justify-between gap-4 rounded-xl px-4 py-3 transition-colors",
+                "flex items-center justify-between gap-3 rounded-xl px-3 py-3 transition-colors sm:gap-4 sm:px-4",
                 l.present === true ? "bg-muted" : "bg-transparent",
               )}
             >

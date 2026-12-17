@@ -42,11 +42,12 @@ export default async function SeancePage({ params }: { params: Promise<{ session
   const url = `${protocole}://${hote}/etudiant/seances/${session.id}/code?token=${createToken(session.id)}`;
 
   return (
-    <main className="relative flex min-h-dvh flex-col items-center gap-6 p-6 pb-40">
-      <Logo className="absolute top-5 left-6 text-2xl" />
-      <header className="text-center">
-        <h1 className="text-3xl font-bold">{session.title}</h1>
-        <p className="text-lg text-muted-foreground">
+    <main className="relative flex min-h-dvh flex-col items-center gap-6 px-4 pt-5 pb-40 sm:px-6 lg:pt-6">
+      {/* Petit écran : le logo est au-dessus du titre. Grand écran (projeté) : dans le coin, le titre reste centré. */}
+      <Logo className="self-start text-2xl lg:absolute lg:top-5 lg:left-6" />
+      <header className="w-full text-center lg:px-40">
+        <h1 className="text-2xl font-bold text-balance sm:text-3xl">{session.title}</h1>
+        <p className="text-base text-balance text-muted-foreground sm:text-lg">
           {session.matiere.name} · {session.classe.name} · {jourParis(session.startsAt)},{" "}
           {heureParis(session.startsAt)} – {heureParis(session.endsAt)}
         </p>
