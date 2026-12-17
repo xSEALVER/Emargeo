@@ -115,6 +115,7 @@ Toujours la même forme :
 | 400 | `QR_INVALIDE` | Jeton faux ou d'une autre séance (EF-29) | oui | |
 | 400 | `CODE_INVALIDE` | Code faux ou expiré (EF-22) | oui | |
 | 400 | `SIGNATURE_VIDE` | Zone de signature vide (EF-27) | | oui |
+| 400 | `IMAGE_INVALIDE` | `signature` n'est pas un PNG lisible (data URL `image/png`, 8 bits, non entrelacé) (EQ-11, **proposé**) | | oui |
 | 400 | `AUCUNE_SIGNATURE` | `reutiliser` demandé sans signature précédente dessinée par l'étudiant (EF-67, **proposé**) | | oui |
 | 401 | `NON_CONNECTE` | Pas de connexion (EF-02) | oui | oui |
 | 403 | `ACCES_REFUSE` | Mauvais rôle (EF-03) | oui | oui |
