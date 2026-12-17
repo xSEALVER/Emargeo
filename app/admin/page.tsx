@@ -7,7 +7,7 @@ import { LigneCompte } from "@/components/admin/ligne-compte";
 import { Logo } from "@/components/Logo";
 import { LogoutButton } from "@/components/logout-button";
 import { requireRole } from "@/lib/auth/access";
-import { listerComptes } from "@/lib/services/comptes";
+import { estBloque, listerComptes } from "@/lib/services/comptes";
 import { listerEcoles } from "@/lib/services/ecoles";
 
 export const metadata: Metadata = { title: "Administration | Emargeo" };
@@ -58,12 +58,13 @@ export default async function AdminPage() {
                     <th className="py-2 pr-4 font-medium">Identifiant</th>
                     <th className="py-2 pr-4 font-medium">Rôle</th>
                     <th className="py-2 pr-4 font-medium">École</th>
+                    <th className="py-2 pr-4 font-medium">Connexion</th>
                     <th className="py-2 text-right font-medium">Actions</th>
                   </tr>
                 </thead>
                 <tbody>
                   {comptes.map((c) => (
-                    <LigneCompte key={c.id} compte={c} ecoles={ecoles} />
+                    <LigneCompte key={c.id} compte={c} bloque={estBloque(c)} ecoles={ecoles} />
                   ))}
                 </tbody>
               </table>

@@ -4,6 +4,7 @@
 import { Prisma } from "@prisma/client";
 import { db } from "@/lib/db";
 import { generateTemporaryPassword, hashPassword } from "@/lib/password";
+import { CONNEXION_ESSAIS_MAX } from "@/lib/rules/durees";
 import { buildUsername, firstFreeUsername } from "@/lib/username";
 import { ErreurMetier } from "./erreurs";
 
@@ -85,7 +86,15 @@ export async function creerCompte(compte: NouveauCompte): Promise<CompteCree> {
 export function listerComptes() {
   return db.user.findMany({
     where: { role: { in: ["FORMATEUR", "ETUDIANT"] } },
-    select: { id: true, username: true, name: true, role: true, ecoleId: true, ecole: { select: { name: true } } },
+    select: {
+      id: true,
+      username: true,
+      name: true,
+      role: true,
+      ecoleId: true,
+      failedLogins: true,
+      ecole: { select: { name: true } },
+    },
     orderBy: [{ ecole: { name: "asc" } }, { role: "asc" }, { name: "asc" }],
   });
 }
@@ -164,4 +173,15 @@ export async function modifierCompte(m: ModificationCompte): Promise<void> {
     }
     throw e;
   }
+}
+
+/** Vrai si le compte est bloqué après trop de mots de passe faux (proposé). */
+export function estBloque(compte: { failedLogins: number }): boolean {
+  return compte.failedLogins >= CONNEXION_ESSAIS_MAX;
+}
+
+/** Débloque un compte : ses essais de connexion ratés repartent de zéro (proposé). */
+export async function debloquerCompte(userId: string): Promise<void> {
+  const { count } = await db.user.updateMany({ where: { id: userId }, data: { failedLogins: 0 } });
+  if (count === 0) throw new ErreurMetier("COMPTE_INCONNU", "Ce compte n'existe pas.");
 }

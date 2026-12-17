@@ -18,6 +18,8 @@ export default defineConfig({
           include: ["tests/api/**/*.test.ts"],
           globalSetup: "./tests/support/vitest-setup.ts",
           env: { DATABASE_URL: TEST_DATABASE_URL },
+          // next-auth importe « next/server » sans extension : Node seul ne le trouve pas.
+          server: { deps: { inline: ["next-auth"] } },
         },
       },
     ],

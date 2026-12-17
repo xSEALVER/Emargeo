@@ -2,7 +2,14 @@
 
 import { revalidatePath } from "next/cache";
 import { requireRole } from "@/lib/auth/access";
-import { creerCompte, modifierCompte, type CompteCree, type ModificationCompte, type RoleCompte } from "@/lib/services/comptes";
+import {
+  creerCompte,
+  debloquerCompte,
+  modifierCompte,
+  type CompteCree,
+  type ModificationCompte,
+  type RoleCompte,
+} from "@/lib/services/comptes";
 import { creerEcole } from "@/lib/services/ecoles";
 import { ErreurMetier } from "@/lib/services/erreurs";
 
@@ -34,6 +41,19 @@ export async function creerCompteAction(_precedent: EtatCreation, form: FormData
     if (e instanceof ErreurMetier) return { ok: false, erreur: e.message, valeurs };
     throw e;
   }
+}
+
+/** Déblocage d'un compte bloqué après 5 mots de passe faux, par le super admin (proposé). */
+export async function debloquerCompteAction(form: FormData): Promise<void> {
+  await requireRole("SUPER_ADMIN");
+  const id = form.get("id");
+  if (typeof id !== "string" || id === "") return;
+  try {
+    await debloquerCompte(id);
+  } catch (e) {
+    if (!(e instanceof ErreurMetier)) throw e; // compte supprimé entre-temps : rien à faire
+  }
+  revalidatePath("/admin");
 }
 
 export type EtatEcole = { ok: true; nom: string } | { ok: false; erreur: string; nom: string } | null;

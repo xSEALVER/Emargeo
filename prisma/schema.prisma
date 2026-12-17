@@ -41,6 +41,7 @@ model User {
   role               Role
   passwordHash       String
   mustChangePassword Boolean  @default(false) // mot de passe temporaire, EF-48
+  failedLogins       Int      @default(0) // essais de connexion ratés d'affilée ; à 5, compte bloqué jusqu'au déblocage par un admin (proposé)
   ecoleId          String?  // vide pour un SUPER_ADMIN
   ecole            Ecole? @relation(fields: [ecoleId], references: [id])
   createdAt          DateTime @default(now())

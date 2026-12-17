@@ -1,12 +1,13 @@
 // Écran projeté d'une séance (EF-11, EF-12, EF-58) : liste d'appel, QR code et 6 cases du code.
 // Les camarades (EF-71) se promènent en bas pour chaque élève présent.
-//
-// TODO (EF-44) : réserver au formateur propriétaire quand lib/auth (Eric) sera livré.
+// Réservé au formateur propriétaire de la séance (EF-03, EF-44) : l'écran montre le QR code.
 import { headers } from "next/headers";
 import { notFound } from "next/navigation";
 import { EcranSeance } from "@/components/formateur/EcranSeance";
 import { QrCodeSeance } from "@/components/formateur/QrCodeSeance";
 import { Logo } from "@/components/Logo";
+import { requireRole } from "@/lib/auth/access";
+import { findOwnedSession } from "@/lib/auth/seances";
 import { heureParis, jourParis } from "@/lib/dates";
 import { db } from "@/lib/db";
 import { createToken } from "@/lib/qr-token";
@@ -15,6 +16,9 @@ import { listeAppel } from "@/lib/services/presences";
 
 export default async function SeancePage({ params }: { params: Promise<{ sessionId: string }> }) {
   const { sessionId } = await params;
+  const user = await requireRole("FORMATEUR");
+  // Séance d'un autre formateur : même réponse qu'une séance inconnue.
+  if (!(await findOwnedSession(sessionId, user.id))) notFound();
 
   const session = await db.session.findUnique({
     where: { id: sessionId },

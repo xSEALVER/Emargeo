@@ -1,10 +1,11 @@
 "use client";
 
-// Une ligne du tableau des comptes, avec la colonne « Actions » (EF-51). « Modifier » transforme
+// Une ligne du tableau des comptes, avec la colonne « Connexion » (déblocage, PR #20 de Kandyss)
+// et la colonne « Actions » (EF-51). « Modifier » transforme
 // la ligne en formulaire : prénom, nom, identifiant, rôle et école. Le serveur refuse de changer
 // le rôle ou l'école d'un compte qui a déjà des séances ou des classes.
 import { useState, useTransition } from "react";
-import { modifierCompteAction } from "@/app/admin/actions";
+import { debloquerCompteAction, modifierCompteAction } from "@/app/admin/actions";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import type { RoleCompte } from "@/lib/services/comptes";
@@ -28,7 +29,21 @@ function separer(name: string) {
   return i === -1 ? { prenom: name, nom: "" } : { prenom: name.slice(0, i), nom: name.slice(i + 1) };
 }
 
-export function LigneCompte({ compte, ecoles }: { compte: Compte; ecoles: Ecole[] }) {
+/** Colonne « Connexion » : actif, ou bloqué après 5 mots de passe faux avec le bouton « Débloquer ». */
+function Connexion({ compte, bloque }: { compte: Compte; bloque: boolean }) {
+  if (!bloque) return <span className="text-sm text-muted-foreground">Actif</span>;
+  return (
+    <form action={debloquerCompteAction} className="flex items-center gap-2">
+      <input type="hidden" name="id" value={compte.id} />
+      <span className="rounded-full bg-destructive/10 px-2.5 py-0.5 text-sm text-destructive">Bloqué</span>
+      <Button type="submit" size="sm" variant="outline" aria-label={`Débloquer ${compte.name}`}>
+        Débloquer
+      </Button>
+    </form>
+  );
+}
+
+export function LigneCompte({ compte, bloque, ecoles }: { compte: Compte; bloque: boolean; ecoles: Ecole[] }) {
   const [edition, setEdition] = useState(false);
   const [erreur, setErreur] = useState<string | null>(null);
   const [enCours, demarrer] = useTransition();
@@ -68,6 +83,9 @@ export function LigneCompte({ compte, ecoles }: { compte: Compte; ecoles: Ecole[
           </span>
         </td>
         <td className="py-2.5 pr-4 text-muted-foreground">{compte.ecole?.name ?? "-"}</td>
+        <td className="py-2.5 pr-4">
+          <Connexion compte={compte} bloque={bloque} />
+        </td>
         <td className="py-2.5 text-right">
           <Button
             variant="outline"
@@ -129,6 +147,9 @@ export function LigneCompte({ compte, ecoles }: { compte: Compte; ecoles: Ecole[
             ))}
           </select>
         </td>
+        <td className="py-2.5 pr-3">
+          <Connexion compte={compte} bloque={bloque} />
+        </td>
         <td className="py-2.5">
           <div className="flex flex-col items-end gap-1.5">
             <Button size="sm" disabled={enCours} onClick={enregistrer}>
@@ -142,7 +163,7 @@ export function LigneCompte({ compte, ecoles }: { compte: Compte; ecoles: Ecole[
       </tr>
       {erreur && (
         <tr className="bg-muted/60">
-          <td colSpan={5} className="pb-3">
+          <td colSpan={6} className="pb-3">
             <p role="alert" className="rounded-xl border-2 border-destructive bg-card px-3 py-2 text-sm text-destructive">
               {erreur}
             </p>

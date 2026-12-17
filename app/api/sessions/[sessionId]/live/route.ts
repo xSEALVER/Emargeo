@@ -1,20 +1,22 @@
 // Flux SSE de l'écran projeté (EF-12, EF-13). Contrat, section 6.
 // Pour l'instant : seulement l'événement `code`. L'événement `presences` viendra avec l'appel.
 // Rien en mémoire entre deux requêtes : le code est recalculé (EQ-06, EQ-09).
-//
-// TODO (EF-44) : réserver au formateur propriétaire quand lib/auth (Eric) sera livré.
+// Réservé au formateur propriétaire (EF-03, EF-44) : sinon un élève lirait le code sans être en classe.
+import { requireApiRole } from "@/lib/auth/access";
+import { findOwnedSession } from "@/lib/auth/seances";
 import { db } from "@/lib/db";
 import { currentCode } from "@/lib/session-code";
 
 export async function GET(req: Request, { params }: { params: Promise<{ sessionId: string }> }) {
+  const { user, response } = await requireApiRole("FORMATEUR");
+  if (!user) return response;
   const { sessionId } = await params;
 
-  const session = await db.session.findUnique({ where: { id: sessionId }, select: { id: true } });
-  if (!session) {
-    return Response.json(
-      { erreur: "SEANCE_INCONNUE", message: "Cette séance n'existe pas." },
-      { status: 404 },
-    );
+  if (!(await findOwnedSession(sessionId, user.id))) {
+    const existe = await db.session.findUnique({ where: { id: sessionId }, select: { id: true } });
+    return existe
+      ? Response.json({ erreur: "ACCES_REFUSE", message: "Cette séance n'est pas la tienne." }, { status: 403 })
+      : Response.json({ erreur: "SEANCE_INCONNUE", message: "Cette séance n'existe pas." }, { status: 404 });
   }
 
   const encoder = new TextEncoder();
