@@ -3,12 +3,11 @@
 import type { Metadata } from "next";
 import { CreerCompteForm } from "@/components/admin/creer-compte-form";
 import { CreerEcoleForm } from "@/components/admin/creer-ecole-form";
+import { LigneCompte } from "@/components/admin/ligne-compte";
 import { Logo } from "@/components/Logo";
 import { LogoutButton } from "@/components/logout-button";
 import { requireRole } from "@/lib/auth/access";
-import { Button } from "@/components/ui/button";
 import { estBloque, listerComptes } from "@/lib/services/comptes";
-import { debloquerCompteAction } from "./actions";
 import { listerEcoles } from "@/lib/services/ecoles";
 
 export const metadata: Metadata = { title: "Administration | Emargeo" };
@@ -59,36 +58,13 @@ export default async function AdminPage() {
                     <th className="py-2 pr-4 font-medium">Identifiant</th>
                     <th className="py-2 pr-4 font-medium">Rôle</th>
                     <th className="py-2 pr-4 font-medium">École</th>
-                    <th className="py-2 font-medium">Connexion</th>
+                    <th className="py-2 pr-4 font-medium">Connexion</th>
+                    <th className="py-2 text-right font-medium">Actions</th>
                   </tr>
                 </thead>
                 <tbody>
                   {comptes.map((c) => (
-                    <tr key={c.id} className="border-b border-border last:border-0">
-                      <td className="py-2.5 pr-4 font-semibold">{c.name}</td>
-                      <td className="py-2.5 pr-4 font-mono text-sm">{c.username}</td>
-                      <td className="py-2.5 pr-4">
-                        <span className="rounded-full bg-muted px-2.5 py-0.5 text-sm">
-                          {c.role === "FORMATEUR" ? "Formateur" : "Étudiant"}
-                        </span>
-                      </td>
-                      <td className="py-2.5 pr-4 text-muted-foreground">{c.ecole?.name ?? "-"}</td>
-                      <td className="py-2.5">
-                        {estBloque(c) ? (
-                          <form action={debloquerCompteAction} className="flex items-center gap-2">
-                            <input type="hidden" name="id" value={c.id} />
-                            <span className="rounded-full bg-destructive/10 px-2.5 py-0.5 text-sm text-destructive">
-                              Bloqué
-                            </span>
-                            <Button type="submit" size="sm" variant="outline" aria-label={`Débloquer ${c.name}`}>
-                              Débloquer
-                            </Button>
-                          </form>
-                        ) : (
-                          <span className="text-sm text-muted-foreground">Actif</span>
-                        )}
-                      </td>
-                    </tr>
+                    <LigneCompte key={c.id} compte={c} bloque={estBloque(c)} ecoles={ecoles} />
                   ))}
                 </tbody>
               </table>
