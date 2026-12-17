@@ -1,5 +1,5 @@
 import { defineConfig, devices } from "@playwright/test";
-import { TEST_DATABASE_URL } from "./tests/support/test-database";
+import { TEST_DATABASE_URL, TEST_QR_SECRET } from "./tests/support/test-database";
 
 // Port à part, pour ne pas confondre avec l'application lancée par Docker.
 const baseURL = "http://localhost:3100";
@@ -21,6 +21,6 @@ export default defineConfig({
     command: "npm run build && npm run start -- -p 3100",
     url: `${baseURL}/connexion`,
     timeout: 300_000,
-    env: { DATABASE_URL: TEST_DATABASE_URL, AUTH_SECRET: "secret-de-test" },
+    env: { DATABASE_URL: TEST_DATABASE_URL, AUTH_SECRET: "secret-de-test", QR_SECRET: TEST_QR_SECRET },
   },
 });

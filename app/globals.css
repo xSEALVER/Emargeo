@@ -50,6 +50,16 @@
     --radius-4xl: calc(var(--radius) * 2.6);
 }
 
+/* Refus d'un mauvais code (EF-22) : le champ secoue la tête. Désactivé si « réduire les animations ». */
+@theme {
+    --animate-refus: refus 0.5s ease-in-out;
+    @keyframes refus {
+        0%, 100% { transform: translateX(0); }
+        15%, 55% { transform: translateX(-0.75rem); }
+        35%, 75% { transform: translateX(0.75rem); }
+    }
+}
+
 :root {
     /* Thème monochrome sur fond crème : ce sont les élèves qui apportent la couleur
        (signatures d'artiste, camarades). Voir components/index.md. */
