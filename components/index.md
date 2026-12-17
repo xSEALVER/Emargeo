@@ -8,6 +8,8 @@ Composants d'interface. Un composant utilisé par une seule page peut rester à 
 | [admin/](admin/index.md) | Super admin | Eric |
 | [formateur/](formateur/index.md) | Formateur | Kandyss |
 | [etudiant/](etudiant/index.md) | Étudiant | Eric |
+| `keep-alive.tsx` | Reste connecté tant que le site est ouvert | Eric |
+| `logout-button.tsx` | Bouton « Se déconnecter », pour tous les espaces | Eric |
 
 Le logo est dans [Logo.tsx](Logo.tsx) (commun).
 

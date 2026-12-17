@@ -62,6 +62,7 @@ Next.js (App Router) et TypeScript, Tailwind CSS et shadcn/ui, PostgreSQL et Pri
 - **EF-27** Une signature vide est refusée.
 - **EF-62** Une fois la signature enregistrée, un écran de confirmation affiche « Ta présence est enregistrée. Tu peux suivre ton cours. »
 - **EF-28** Il consulte l'historique de ses présences et absences.
+- **EF-72** Sur son accueil, l'étudiant voit l'emploi du temps de la semaine : les séances de ses classes, matin et après-midi, avec la matière, le formateur et son état (présence, absence, en cours, à venir). Il peut changer de semaine.
 - **EF-29** QR invalide ou d'une autre séance, signatures fermées, trop tard ou déjà signé : un message clair l'explique.
 
 ## Signature d'artiste (écran étudiant : Eric ; appréciation : Kandyss)
@@ -98,7 +99,7 @@ Les étudiants sont en formation artistique : la signature est une signature d'a
 
 ## Exigences issues des décisions
 - **EF-40** Identifiant unique de la forme `prenom.nom` (accents retirés, minuscules). En cas d'homonyme, ajouter un numéro (`marie.dupont2`).
-- **EF-41** Mot de passe haché (bcrypt ou argon2). Connexion longue (cookie de longue durée).
+- **EF-41** Mot de passe haché (bcrypt ou argon2). L'utilisateur reste connecté tant que le site est ouvert, et il est déconnecté 15 minutes après l'avoir quitté. Un mot de passe choisi par l'utilisateur contient au moins 8 caractères, dont un caractère spécial.
 - **EF-42** Le formateur inscrit des étudiants de son école dans une classe.
 - **EF-43** Un étudiant non inscrit à la classe de la séance est refusé (403) au scan, au code et à la signature.
 - **EF-44** Seul le formateur propriétaire voit, ferme, exporte et modifie sa séance.

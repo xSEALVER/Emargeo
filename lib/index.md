@@ -10,10 +10,10 @@ Tout ce qui n'est pas de l'affichage.
 | [auth/](auth/index.md) | Auth.js et droits | Eric |
 | [rules/](rules/index.md) | Règles métier pures | Kandyss |
 | [services/](services/index.md) | Accès à la base | selon le domaine |
-| `db.ts` (proposé) | Client Prisma unique | Kandyss |
+| `db.ts` | Client Prisma unique | Kandyss |
 | `dates.ts` (proposé) | Affichage en Europe/Paris (EQ-10) | Kandyss |
-| `username.ts` (proposé) | Génération de `prenom.nom` (EF-40) | Eric |
-| `password.ts` (proposé) | Hachage et mot de passe temporaire (EF-41, EF-48) | Eric |
+| `username.ts` | Génération de `prenom.nom` (EF-40) | Eric |
+| `password.ts` | Hachage et mot de passe temporaire (EF-41, EF-48) | Eric |
 | `csv.ts` (proposé) | Écriture du CSV (EF-15) | Kandyss |
 | `camarades.ts` (proposé) | Liste des images de `public/camarades/` (EF-71) | Kandyss |
 

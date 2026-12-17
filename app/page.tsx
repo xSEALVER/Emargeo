@@ -1,13 +1,13 @@
-// Provisoire : redirigera vers l'espace du rôle ou vers /connexion (voir app/index.md).
-import { Logo } from "@/components/Logo";
+import { redirect } from "next/navigation";
+import { requireUser } from "@/lib/auth/access";
 
-export default function HomePage() {
-  return (
-    <main className="flex min-h-dvh flex-col items-center justify-center gap-2 p-6 text-center">
-      <h1>
-        <Logo className="text-5xl" />
-      </h1>
-      <p className="text-muted-foreground">Émargement électronique</p>
-    </main>
-  );
+const HOME = {
+  SUPER_ADMIN: "/admin",
+  FORMATEUR: "/formateur",
+  ETUDIANT: "/etudiant",
+} as const;
+
+export default async function HomePage() {
+  const user = await requireUser();
+  redirect(HOME[user.role]);
 }
