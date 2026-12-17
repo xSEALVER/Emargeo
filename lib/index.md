@@ -12,6 +12,7 @@ Tout ce qui n'est pas de l'affichage.
 | [services/](services/index.md) | Accès à la base | selon le domaine |
 | `db.ts` | Client Prisma unique | Kandyss |
 | `dates.ts` (proposé) | Affichage en Europe/Paris (EQ-10) | Kandyss |
+| `emploi-du-temps.ts` | Semaines à l'heure de Paris, état d'une séance pour l'étudiant (présent, absent, en cours, à venir) et signature possible (EF-72). Pur, réutilise `rules/appel.ts` | Eric |
 | `username.ts` | Génération de `prenom.nom` (EF-40) | Eric |
 | `password.ts` | Hachage et mot de passe temporaire (EF-41, EF-48) | Eric |
 | `csv.ts` (proposé) | Écriture du CSV (EF-15) | Kandyss |
