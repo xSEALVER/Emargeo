@@ -128,6 +128,7 @@ async function main() {
       role,
       ecoleId: p.ecole ? ecoles.get(p.ecole)! : null,
       mustChangePassword: p.temp ?? false,
+      failedLogins: 0, // un compte de démo bloqué est débloqué au prochain lancement
     };
     const u = await db.user.upsert({
       where: { username: p.username },
