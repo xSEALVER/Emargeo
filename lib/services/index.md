@@ -4,7 +4,8 @@ Un fichier par domaine : requêtes Prisma et transactions. Noms de fichiers **pr
 
 | Fichier | Contenu | Responsable |
 |---|---|---|
-| `ecoles.ts` | Écoles | Eric |
+| `comptes.ts` | Création des comptes formateurs et étudiants (identifiant, mot de passe temporaire, école), liste des comptes pour le super admin. À reprendre pour EF-48 au lieu d'écrire la création une deuxième fois | Eric |
+| `ecoles.ts` | Écoles : liste et création (nom unique, sans tenir compte des majuscules) | Eric |
 | `formateurs.ts` | Comptes formateurs | Eric |
 | `matieres.ts` | Matières | Eric |
 | `classes.ts` | Classes et inscriptions, limite de 10 élèves (EF-70) | Kandyss |

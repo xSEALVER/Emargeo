@@ -22,6 +22,9 @@ services:
         required: false
     environment:
       DATABASE_URL: postgresql://emargeo:emargeo@db:5432/emargeo
+      # Valeurs de secours pour la démo locale. En ligne, définir de vrais secrets.
+      AUTH_SECRET: ${AUTH_SECRET:-secret-local-uniquement}
+      QR_SECRET: ${QR_SECRET:-secret-local-uniquement-pour-la-demo-qr}
     ports:
       - "3000:3000"
     depends_on:

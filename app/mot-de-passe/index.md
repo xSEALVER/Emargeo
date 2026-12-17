@@ -8,5 +8,5 @@ Remplacement du mot de passe temporaire. **Responsable :** Eric. **Exigences :**
 ## Règles
 - Accessible à tout utilisateur connecté, quel que soit son rôle.
 - Tant que `mustChangePassword` est vrai, toute autre page renvoie ici.
-- Après le changement : mettre `mustChangePassword` à faux et renouveler la connexion, sinon le cookie garde l'ancienne valeur et l'utilisateur tourne en boucle.
+- Le cookie ne contient pas `mustChangePassword` : il est relu en base, il n'y a donc pas à renouveler la connexion.
 - Ensuite, revenir à la page demandée au départ.

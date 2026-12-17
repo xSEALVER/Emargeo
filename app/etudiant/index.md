@@ -1,6 +1,6 @@
 # app/etudiant/
 
-Espace de l'étudiant, pensé pour le téléphone. **Responsable :** Eric. **Exigences :** EF-20 à EF-29, EF-43, EQ-01.
+Espace de l'étudiant, pensé pour le téléphone. **Responsable :** Eric. **Exigences :** EF-20 à EF-29, EF-43, EF-72, EQ-01.
 
 | Dossier | Écran |
 |---|---|
@@ -9,7 +9,7 @@ Espace de l'étudiant, pensé pour le téléphone. **Responsable :** Eric. **Exi
 | [historique/](historique/index.md) | Présences et absences |
 
 ## Fichiers prévus
-- `layout.tsx` : navigation de l'espace. `page.tsx` : accueil avec un gros bouton « Scanner ».
+- `layout.tsx` : navigation de l'espace. `page.tsx` : accueil avec la séance en cours, un gros bouton « Scanner » et l'emploi du temps de la semaine (EF-72).
 
 ## Parcours
 ```

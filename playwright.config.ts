@@ -1,17 +1,26 @@
 import { defineConfig, devices } from "@playwright/test";
+import { TEST_DATABASE_URL } from "./tests/support/test-database";
+
+// Port à part, pour ne pas confondre avec l'application lancée par Docker.
+const baseURL = "http://localhost:3100";
 
 export default defineConfig({
   testDir: "./tests/e2e",
+  globalSetup: "./tests/support/playwright-setup.ts",
   forbidOnly: !!process.env.CI,
-  use: { baseURL: "http://localhost:3000", trace: "retain-on-failure" },
+  timeout: 60_000,
+  expect: { timeout: 15_000 },
+  use: { baseURL, trace: "retain-on-failure" },
   projects: [
     { name: "ordinateur", use: { ...devices["Desktop Chrome"] } },
     { name: "telephone", use: { ...devices["Pixel 7"] } },
   ],
   webServer: {
-    command: "npm run dev",
-    url: "http://localhost:3000",
-    reuseExistingServer: !process.env.CI,
-    timeout: 120_000,
+    // L'application est construite comme en production : c'est plus proche du réel
+    // et « npm run dev » peut continuer de tourner à côté.
+    command: "npm run build && npm run start -- -p 3100",
+    url: `${baseURL}/connexion`,
+    timeout: 300_000,
+    env: { DATABASE_URL: TEST_DATABASE_URL, AUTH_SECRET: "secret-de-test" },
   },
 });
