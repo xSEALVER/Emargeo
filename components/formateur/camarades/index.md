@@ -11,7 +11,7 @@ Les images sont dans [public/camarades/](../../../public/camarades/) (`camarade_
 ## Où il s'affiche
 - Sur [app/formateur/seances/[sessionId]/](../../../app/formateur/seances/[sessionId]/index.md), sur l'écran projeté, qui montre en même temps le QR code, le code et la liste d'appel.
 - Quand le formateur glisse un interrupteur, la page ajoute ou retire le personnage tout de suite, sans attendre le serveur.
-- Sinon, la liste vient du flux SSE ([app/api/sessions/](../../../app/api/sessions/index.md)), qui envoie `present` et `camarade` pour chaque élève.
+- La liste vient de l'état de l'appel sur la page (`EcranSeance`), sans aller-retour au serveur. Si un autre écran en a besoin plus tard, elle pourra venir du flux SSE ([app/api/sessions/](../../../app/api/sessions/index.md)), qui envoie `present` et `camarade` pour chaque élève.
 
 ## Apparence
 - Personnage d'environ 80 px de haut, collé au bas de l'écran, au-dessus de tout le reste, sans cacher le QR code ni le code.
@@ -28,5 +28,5 @@ Les images sont dans [public/camarades/](../../../public/camarades/) (`camarade_
 
 ## Règles
 - Au plus 10 élèves par classe (EF-70), donc au plus 10 personnages à l'écran.
-- Il faut au moins autant d'images que d'élèves dans la classe pour que deux élèves n'aient jamais le même personnage. Objectif : au moins 15 images.
-- Ajouter une image : la déposer dans `public/camarades/` en PNG à fond transparent, de taille proche des autres (environ 120 × 120 px), et l'ajouter à la liste de `lib/camarades.ts`.
+- Il faut au moins autant d'images que d'élèves dans la classe (10 au plus) pour que deux élèves n'aient jamais le même personnage. Avec 20 images, c'est garanti ; avec moins de 10, des personnages se répètent.
+- Ajouter une image : la déposer dans `public/camarades/` en PNG à fond transparent, de taille proche des autres (150 × 150 px au maximum). C'est tout : `lib/camarades.ts` lit le dossier. 25 images aujourd'hui.
