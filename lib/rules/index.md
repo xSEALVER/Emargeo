@@ -4,11 +4,11 @@ Règles métier pures : ni base, ni réseau, ni horloge (l'heure est un paramèt
 
 | Règle | Exigence |
 |---|---|
-| Signatures ouvertes : du début jusqu'à 15 minutes après, ou jusqu'à la fermeture si elle arrive avant | EF-14, EF-55 |
+| Signatures ouvertes : du début jusqu'à 15 minutes après, ou jusqu'à la fermeture si elle arrive avant (`signature.ts`) | EF-14, EF-55 |
 | Présent : une ligne `Presence` non retirée, créée seulement pour un élève marqué présent à l'appel | EF-45, EF-58 |
 | Absent : inscrit, sans présence, une fois les signatures terminées; un élève marqué absent ne peut pas signer pour changer ce statut | EF-58, EF-59 |
-| Au plus 5 essais par minute | EF-23 |
-| 3 minutes pour signer après un code accepté | EF-24 |
+| Au plus 5 essais par minute (`signature.ts`) | EF-23 |
+| 3 minutes pour signer après un code accepté (`signature.ts`) | EF-24 |
 | Appréciable : présence non retirée, signature dessinée par l'étudiant pendant la séance (ni réutilisée, ni faite par le formateur) | EF-68 |
 | Appel modifiable tant que les signatures ne sont pas terminées, y compris avant le début (`appel.ts`) | EF-58, EF-63 |
 | Un élève qui a signé ne passe pas en absent sans retrait de sa signature (`appel.ts`) | EF-45, EF-58 |

@@ -4,6 +4,9 @@ import { execSync } from "node:child_process";
 export const TEST_DATABASE_URL =
   process.env.TEST_DATABASE_URL ?? "postgresql://emargeo:emargeo@localhost:5432/emargeo_test";
 
+/** Secret HMAC des tests (QR code et code à 6 chiffres), partagé avec l'application lancée par Playwright. */
+export const TEST_QR_SECRET = "secret-de-test-assez-long-pour-hmac-0123456789";
+
 /** Crée la base de test si besoin et l'aligne sur prisma/schema.prisma. */
 export function prepareTestDatabase() {
   if (!new URL(TEST_DATABASE_URL).pathname.endsWith("_test")) {
