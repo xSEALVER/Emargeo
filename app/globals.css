@@ -132,3 +132,127 @@
     @apply font-sans;
     }
 }
+/* Liseré aurore boréale (accueil étudiant) : un trait de lumière vert, cyan et violet
+   fait le tour de la bordure de la carte, en boucle, quand l'étudiant peut signer.
+   Seule couleur hors des élèves, voulue par l'équipe. Voir components/etudiant/index.md. */
+@property --lisere-angle {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+
+.lisere-aurore {
+  --aurore-vert: #34d399;
+  --aurore-cyan: #22d3ee;
+  --aurore-violet: #a78bfa;
+  position: relative;
+}
+
+/* Le trait, posé exactement sur la bordure de 2 px de la carte. */
+.lisere-aurore::before,
+.lisere-aurore::after {
+  content: "";
+  position: absolute;
+  inset: -2px;
+  border-radius: inherit;
+  padding: 3px;
+  background: conic-gradient(
+    from var(--lisere-angle),
+    transparent 0deg 220deg,
+    var(--aurore-vert) 270deg,
+    var(--aurore-cyan) 310deg,
+    var(--aurore-violet) 345deg,
+    transparent 360deg
+  );
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  animation: lisere-tour 3.5s linear infinite;
+  pointer-events: none;
+}
+
+/* Le halo : le même trait, flouté, peint derrière la carte (z-index -1, carte sans
+   contexte d'empilement) : le fond de la carte le cache, seule la lueur déborde autour. */
+.lisere-aurore::after {
+  z-index: -1;
+  -webkit-mask: none;
+  mask: none;
+  filter: blur(12px);
+  opacity: 0.6;
+}
+
+@keyframes lisere-tour {
+  to {
+    --lisere-angle: 360deg;
+  }
+}
+
+/* Réglage « réduire les animations » : le liseré reste visible, mais immobile. */
+@media (prefers-reduced-motion: reduce) {
+  .lisere-aurore::before,
+  .lisere-aurore::after {
+    animation: none;
+    background: linear-gradient(135deg, var(--aurore-vert), var(--aurore-cyan), var(--aurore-violet));
+  }
+}
+
+/* Accueil étudiant en atelier : le fond est une toile (grain de lin très léger) et chaque
+   séance est une petite toile sur châssis, avec son épaisseur et son ombre. */
+.fond-toile {
+  background-image:
+    repeating-linear-gradient(0deg, rgb(28 26 23 / 0.022) 0 1px, transparent 1px 3px),
+    repeating-linear-gradient(90deg, rgb(28 26 23 / 0.022) 0 1px, transparent 1px 3px);
+}
+
+.toile {
+  --toile-face: #fffefa;
+  --toile-bord: #ebe4d3;
+  --toile-tranche: #e2d9c4;
+  --toile-tranche-sombre: #d3c8ae;
+  background-color: var(--toile-face);
+  background-image:
+    repeating-linear-gradient(0deg, rgb(28 26 23 / 0.018) 0 1px, transparent 1px 3px),
+    repeating-linear-gradient(90deg, rgb(28 26 23 / 0.018) 0 1px, transparent 1px 3px);
+  border: 2px solid var(--toile-bord);
+  border-radius: 4px;
+  /* La tranche du châssis (5 px en bas à droite), puis l'ombre posée sur la table. */
+  box-shadow:
+    1px 1px 0 var(--toile-tranche),
+    2px 2px 0 var(--toile-tranche),
+    3px 3px 0 var(--toile-tranche),
+    4px 4px 0 var(--toile-tranche-sombre),
+    5px 5px 0 var(--toile-tranche-sombre),
+    12px 16px 22px -10px rgb(28 26 23 / 0.28);
+}
+
+/* Séance passée sans présence : la toile s'efface un peu. */
+.toile-effacee {
+  opacity: 0.7;
+}
+
+/* Curseur pinceau sur l'accueil étudiant (pointe en bas à gauche), y compris sur les liens. */
+.curseur-pinceau,
+.curseur-pinceau a,
+.curseur-pinceau button {
+  cursor: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2232%22 height=%2232%22 viewBox=%220 0 32 32%22%3E%3Cpath d=%22M29 3 L17 15%22 stroke=%22%237a4a21%22 stroke-width=%224%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M29 3 L17 15%22 stroke=%22%23a8692f%22 stroke-width=%222%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M18.5 12 L20 13.5 L14 19.5 L12.5 18 Z%22 fill=%22%23c9c9c9%22 stroke=%22%231c1a17%22 stroke-width=%221%22/%3E%3Cpath d=%22M12.5 18 L14 19.5 C12 23 8 27 3 29 C5 24 9 20 12.5 18 Z%22 fill=%22%231c1a17%22/%3E%3Cpath d=%22M3 29 C5 26 6.5 24.5 8 23.5 C7 25.5 5.5 27.5 3 29 Z%22 fill=%22%23e4572e%22/%3E%3C/svg%3E") 3 29, auto;
+}
+
+/* Tache de peinture au clic (components/etudiant/touche-peinture.tsx). */
+.touche-peinture {
+  animation: touche-peinture 0.9s ease-out forwards;
+}
+
+@keyframes touche-peinture {
+  0% {
+    opacity: 0.9;
+    transform: rotate(var(--rotation)) scale(0.2);
+  }
+  25% {
+    opacity: 0.85;
+    transform: rotate(var(--rotation)) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: rotate(var(--rotation)) scale(1.1);
+  }
+}

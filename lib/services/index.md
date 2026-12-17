@@ -12,6 +12,7 @@ Un fichier par domaine : requêtes Prisma et transactions. Noms de fichiers **pr
 | `etudiants.ts` | Comptes étudiants, utilisé aussi par l'écran du super admin | Kandyss |
 | `sessions.ts` | Séances (identifiant lisible fabriqué par `lib/rules/id-seance.ts`, suivi de `-2`, `-3`... s'il est déjà pris), fermeture | Kandyss |
 | `presences.ts` | Appel, retrait, signature par le formateur, liste, absents, appréciation (EF-68) | Kandyss |
+| `emploi-du-temps.ts` | Séances de la semaine d'un étudiant, avec leur état (EF-72) | Eric |
 | `signature.ts` | Essais de code, signature, réutilisation de la dernière signature (EF-67), historique étudiant avec les points (EF-69) | Eric |
 
 `presences.ts` et `signature.ts` sont séparés pour que chacun travaille dans son fichier.

@@ -8,8 +8,9 @@ Espace de l'étudiant, pensé pour le téléphone. **Responsable :** Eric. **Exi
 | [seances/](seances/index.md) | Saisir le code, puis signer |
 | [historique/](historique/index.md) | Présences et absences |
 
-## Fichiers prévus
-- `layout.tsx` : navigation de l'espace. `page.tsx` : accueil avec la séance en cours, un gros bouton « Scanner » et l'emploi du temps de la semaine (EF-72).
+## Fichiers
+- `page.tsx` : accueil avec l'emploi du temps de la semaine (EF-72), du lundi au vendredi (samedi et dimanche s'ils ont des cours), matin et après-midi. Changement de semaine par `?semaine=AAAA-MM-JJ`. La séance où l'élève peut signer (en cours, marqué présent à l'appel, signatures ouvertes) est entourée du liseré aurore. La page se recharge seule toutes les 30 s pendant la semaine en cours.
+- Prévu : `layout.tsx` (navigation de l'espace), bouton « Scanner » quand le scan existera.
 
 ## Parcours
 ```
