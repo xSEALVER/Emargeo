@@ -71,8 +71,9 @@ export function EcranSeance({
   }
 
   return (
-    <div className="grid w-full max-w-7xl items-start gap-8 lg:grid-cols-[minmax(20rem,28rem)_1fr]">
-      <div className="flex flex-col gap-3">
+    // minmax(0, …) : une colonne ne s'élargit jamais au-delà de l'écran à cause de son contenu.
+    <div className="grid w-full max-w-7xl grid-cols-[minmax(0,1fr)] items-start gap-6 sm:gap-8 lg:grid-cols-[minmax(20rem,28rem)_minmax(0,1fr)]">
+      <div className="flex min-w-0 flex-col gap-3">
         <ListeAppel liste={affichee} modifiable={modifiable} onMarquer={onMarquer} onTousPresents={onTousPresents} />
         {erreur && (
           <p role="alert" className="rounded-xl border-2 border-destructive bg-card px-4 py-3 text-base text-destructive">

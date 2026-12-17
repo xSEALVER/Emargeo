@@ -17,6 +17,15 @@ export function etatSignatures(s: SeanceHoraire, now: Date): EtatSignatures {
   return "OUVERTES";
 }
 
+export type EtatSeanceFormateur = "a-venir" | "signatures-ouvertes" | "en-cours" | "terminee";
+
+/** État d'une séance sur l'accueil du formateur : avant, signatures ouvertes, cours sans signature, fini. */
+export function etatPourFormateur(s: SeanceHoraire & { endsAt: Date }, now: Date): EtatSeanceFormateur {
+  if (now < s.startsAt) return "a-venir";
+  if (etatSignatures(s, now) === "OUVERTES") return "signatures-ouvertes";
+  return now < s.endsAt ? "en-cours" : "terminee";
+}
+
 /** Seul un élève marqué présent à l'appel peut signer (EF-58). */
 export function etatAppelPourSigner(present: EtatAppel): "OK" | "APPEL_NON_FAIT" | "ELEVE_ABSENT" {
   if (present === null) return "APPEL_NON_FAIT";
