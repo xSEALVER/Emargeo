@@ -15,7 +15,7 @@ Tout ce qui n'est pas de l'affichage.
 | `username.ts` (proposé) | Génération de `prenom.nom` (EF-40) | Eric |
 | `password.ts` (proposé) | Hachage et mot de passe temporaire (EF-41, EF-48) | Eric |
 | `csv.ts` (proposé) | Écriture du CSV (EF-15) | Kandyss |
-| `camarades.ts` (proposé) | Liste des images de `public/camarades/` (EF-71) | Kandyss |
+| `camarades.ts` | Lit les images de `public/camarades/` (EF-71) | Kandyss |
 
 ## Jeton et code
 - Calculés par HMAC à partir de la séance et d'un secret d'environnement. Le jeton est stable pendant la séance; le code dépend aussi de la période de 35 s. Rien n'est stocké (EQ-09).

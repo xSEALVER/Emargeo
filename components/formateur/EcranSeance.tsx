@@ -5,6 +5,8 @@
 import { useState, type ReactNode } from "react";
 import { finirAppel, marquerEleve, tousPresents, type Resultat } from "@/app/formateur/seances/[sessionId]/actions";
 import type { LigneAppel } from "@/lib/services/presences";
+import { prenom } from "@/lib/rules/camarades";
+import { Camarades } from "./camarades/Camarades";
 import { CodeProjete } from "./CodeProjete";
 import { ListeAppel } from "./ListeAppel";
 
@@ -31,6 +33,9 @@ export function EcranSeance({
 
   const affichee = liste.map((l) => (l.studentId in enAttente ? { ...l, present: enAttente[l.studentId] } : l));
   const auMoinsUnPresent = affichee.some((l) => l.present === true);
+  const camarades = affichee
+    .filter((l) => l.present === true && l.camarade !== "") // pas d'image : pas de camarade
+    .map((l) => ({ id: l.studentId, prenom: prenom(l.name), image: l.camarade }));
 
   function appliquer(r: Resultat) {
     if (r.ok) {
@@ -85,6 +90,8 @@ export function EcranSeance({
           onAfficher={onAfficherCode}
         />
       </div>
+
+      <Camarades camarades={camarades} />
     </div>
   );
 }

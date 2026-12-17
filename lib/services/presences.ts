@@ -1,7 +1,9 @@
 // Appel et présences côté formateur (EF-58, EF-59, EF-63).
 // Seul ce fichier (et signature.ts, Eric) touche aux tables Appel et Presence.
+import { camaradesDisponibles } from "@/lib/camarades";
 import { db } from "@/lib/db";
 import { appelModifiable, peutMarquer, type EtatAppel } from "@/lib/rules/appel";
+import { attribuerCamarades } from "@/lib/rules/camarades";
 import { ErreurMetier } from "./erreurs";
 
 export type LigneAppel = {
@@ -9,6 +11,7 @@ export type LigneAppel = {
   name: string;
   present: EtatAppel; // null = pas encore marqué
   aSigne: boolean;
+  camarade: string; // image du personnage pour cette séance (EF-71)
 };
 
 async function seance(sessionId: string) {
@@ -39,12 +42,15 @@ export async function listeAppel(sessionId: string): Promise<LigneAppel[]> {
   ]);
   const etat = new Map(appels.map((a) => [a.studentId, a.present]));
   const signe = new Set(presences.map((p) => p.studentId));
+  const images = camaradesDisponibles();
+  const camarades = attribuerCamarades(sessionId, inscrits.map(({ student }) => student.id), images);
   return inscrits
     .map(({ student }) => ({
       studentId: student.id,
       name: student.name,
       present: etat.get(student.id) ?? null,
       aSigne: signe.has(student.id),
+      camarade: camarades.get(student.id) ?? images[0] ?? "",
     }))
     .sort((a, b) => a.name.localeCompare(b.name, "fr"));
 }
