@@ -39,11 +39,15 @@ export function CodeProjete({
 
   return (
     <div className="flex w-full flex-col items-center gap-4">
-      <div className="flex gap-3" aria-label={affiche ? "Code à saisir" : "Code pas encore affiché"}>
+      {/* Les 6 cases se partagent la largeur disponible ; la taille des chiffres suit celle de la rangée (cqw). */}
+      <div
+        className="@container grid w-full max-w-[36rem] grid-cols-6 gap-1.5 sm:gap-3"
+        aria-label={affiche ? "Code à saisir" : "Code pas encore affiché"}
+      >
         {chiffres.map((c, i) => (
           <div
             key={i}
-            className="flex aspect-[3/4] w-[clamp(3rem,7vw,6rem)] items-center justify-center rounded-xl border-4 border-foreground bg-card font-mono text-[clamp(2.5rem,6vw,5rem)] font-bold tabular-nums text-foreground"
+            className="flex aspect-[3/4] min-w-0 items-center justify-center rounded-lg border-[3px] border-foreground bg-card font-mono text-[clamp(1.5rem,11cqw,5rem)] font-bold tabular-nums text-foreground sm:rounded-xl sm:border-4"
           >
             {c}
           </div>
