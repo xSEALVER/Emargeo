@@ -32,6 +32,7 @@ export function LoginForm({ retour }: { retour: string }) {
         <Input
           id="password"
           name="password"
+          placeholder="mot de passe"
           type="password"
           autoComplete="current-password"
           required
