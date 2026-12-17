@@ -15,7 +15,7 @@ export function CreerEcoleForm({ ecoles }: { ecoles: { id: string; name: string 
   return (
     <section
       aria-labelledby="titre-ecoles"
-      className="flex flex-col gap-4 rounded-2xl border-2 border-foreground bg-card p-6"
+      className="flex flex-col gap-4 rounded-2xl border-2 border-foreground bg-card p-4 sm:p-6"
     >
       <header>
         <h2 id="titre-ecoles" className="text-2xl font-bold">
@@ -41,7 +41,7 @@ export function CreerEcoleForm({ ecoles }: { ecoles: { id: string; name: string 
             id="nom-ecole"
             name="nom"
             defaultValue={saisie}
-            placeholder="Lyon"
+            placeholder="Ex: Ville"
             required
             maxLength={60}
             autoComplete="off"

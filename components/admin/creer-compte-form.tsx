@@ -25,7 +25,7 @@ export function CreerCompteForm({ ecoles }: { ecoles: Ecole[] }) {
     return (
       <section
         aria-live="polite"
-        className="flex flex-col gap-5 rounded-2xl border-2 border-foreground bg-card p-6"
+        className="flex flex-col gap-5 rounded-2xl border-2 border-foreground bg-card p-4 sm:p-6"
       >
         <div>
           <h2 className="text-2xl font-bold">Compte créé</h2>
@@ -64,7 +64,7 @@ export function CreerCompteForm({ ecoles }: { ecoles: Ecole[] }) {
       action={action}
       // Nouvelle clé après chaque réponse : les champs reprennent la saisie renvoyée.
       key={valeurs ? JSON.stringify(valeurs) : "vide"}
-      className="flex flex-col gap-5 rounded-2xl border-2 border-foreground bg-card p-6"
+      className="flex flex-col gap-5 rounded-2xl border-2 border-foreground bg-card p-4 sm:p-6"
     >
       <h2 className="text-2xl font-bold">Créer un compte</h2>
 
@@ -95,11 +95,11 @@ export function CreerCompteForm({ ecoles }: { ecoles: Ecole[] }) {
       <div className="grid gap-4 sm:grid-cols-2">
         <div className="flex flex-col gap-2">
           <Label htmlFor="prenom">Prénom</Label>
-          <Input id="prenom" name="prenom" defaultValue={valeurs?.prenom} required autoComplete="off" className="h-11" />
+          <Input id="prenom" name="prenom" placeholder="Ex: Prénom" defaultValue={valeurs?.prenom} required autoComplete="off" className="h-11" />
         </div>
         <div className="flex flex-col gap-2">
           <Label htmlFor="nom">Nom</Label>
-          <Input id="nom" name="nom" defaultValue={valeurs?.nom} required autoComplete="off" className="h-11" />
+          <Input id="nom" name="nom" placeholder="Ex: Nom" defaultValue={valeurs?.nom} required autoComplete="off" className="h-11" />
         </div>
       </div>
 
@@ -109,6 +109,7 @@ export function CreerCompteForm({ ecoles }: { ecoles: Ecole[] }) {
           id="email"
           name="email"
           type="email"
+          placeholder="Ex: E-Mail"
           defaultValue={valeurs?.email}
           required
           autoComplete="off"
