@@ -2,7 +2,7 @@
 
 import { revalidatePath } from "next/cache";
 import { requireRole } from "@/lib/auth/access";
-import { creerCompte, type CompteCree, type RoleCompte } from "@/lib/services/comptes";
+import { creerCompte, modifierCompte, type CompteCree, type ModificationCompte, type RoleCompte } from "@/lib/services/comptes";
 import { creerEcole } from "@/lib/services/ecoles";
 import { ErreurMetier } from "@/lib/services/erreurs";
 
@@ -49,6 +49,21 @@ export async function creerEcoleAction(_precedent: EtatEcole, form: FormData): P
     return { ok: true, nom: ecole.name };
   } catch (e) {
     if (e instanceof ErreurMetier) return { ok: false, erreur: e.message, nom };
+    throw e;
+  }
+}
+
+export type ResultatModification = { ok: true } | { ok: false; erreur: string };
+
+/** Modification d'un compte formateur ou étudiant par le super admin (EF-51). */
+export async function modifierCompteAction(m: ModificationCompte): Promise<ResultatModification> {
+  await requireRole("SUPER_ADMIN");
+  try {
+    await modifierCompte(m);
+    revalidatePath("/admin");
+    return { ok: true };
+  } catch (e) {
+    if (e instanceof ErreurMetier) return { ok: false, erreur: e.message };
     throw e;
   }
 }
