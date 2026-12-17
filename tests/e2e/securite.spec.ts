@@ -25,6 +25,9 @@ test("après 5 mots de passe faux, le compte est bloqué et il faut contacter un
     await page.getByLabel("Identifiant").fill(user.username);
     await page.getByLabel("Mot de passe").fill(password);
     await page.getByRole("button", { name: "Se connecter" }).click();
+    // Après la réponse, React vide le formulaire : attendre, sinon l'essai suivant serait effacé.
+    await expect(page.getByRole("button", { name: "Se connecter" })).toBeEnabled();
+    await expect(page.getByLabel("Mot de passe")).toHaveValue("");
   };
 
   const essaisRates = async () => (await db.user.findUniqueOrThrow({ where: { id: user.id } })).failedLogins;
