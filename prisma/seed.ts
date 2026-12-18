@@ -25,7 +25,11 @@ const FORMATEURS: Personne[] = [
 ];
 
 // classe -> élèves. Une élève a un mot de passe temporaire, pour montrer EF-60.
-const CLASSES: { ecole: (typeof ECOLES)[number]; name: string; eleves: Personne[] }[] = [
+const CLASSES: {
+  ecole: (typeof ECOLES)[number];
+  name: string;
+  eleves: Personne[];
+}[] = [
   {
     ecole: "Paris",
     name: "Illustration 1",
@@ -34,7 +38,12 @@ const CLASSES: { ecole: (typeof ECOLES)[number]; name: string; eleves: Personne[
       { username: "lola.petit", name: "Lola Petit" },
       { username: "hugo.lambert", name: "Hugo Lambert" },
       { username: "ines.garcia", name: "Inès Garcia" },
-      { username: "nina.roux", name: "Nina Roux", temp: true },
+      { username: "jade.mercier", name: "Jade Mercier" },
+      { username: "maya.ben", name: "Maya Ben" },
+      { username: "theo.fournier", name: "Théo Fournier" },
+      { username: "sacha.martin", name: "Sacha Martin" },
+      { username: "lea.dubois", name: "Léa Dubois" },
+      { username: "nina.roux", name: "Nina Roux", temp: true }, // 10 élèves : le maximum (EF-70)
     ],
   },
   {
@@ -180,12 +189,14 @@ async function main() {
 
   const SEANCES: Seance[] = [
     // En cours : signable pendant 15 minutes après le lancement (EF-55).
-    { cle: "paris-direct", title: "Croquis de personnage", matiere: "Dessin", classe: "Illustration 1", formateur: "sophie.bernard", startsAt: now, endsAt: in3h },
+    // Celle de Sophie sert à montrer les 10 camarades en direct.
+    { cle: "paris-direct", title: "Into the Spider-Verse — croquis", matiere: "Dessin", classe: "Illustration 1", formateur: "sophie.bernard", startsAt: now, endsAt: in3h },
     { cle: "lille-direct", title: "Nature morte à l'huile", matiere: "Peinture", classe: "Peinture 1", formateur: "martin.leroy", startsAt: now, endsAt: in3h },
     // Passées : appel fait, signatures fermées, présences et points bonus.
     { cle: "paris-hier-matin", title: "Perspective et volumes", matiere: "2D", classe: "Illustration 1", formateur: "sophie.bernard", startsAt: paris(-1, 9), endsAt: paris(-1, 13), closed: true },
     { cle: "paris-hier-aprem", title: "Modélisation low poly", matiere: "3D", classe: "Animation 3D 2", formateur: "sophie.bernard", startsAt: paris(-1, 14), endsAt: paris(-1, 17, 45), closed: true },
     { cle: "lille-hier-matin", title: "Modelage en argile", matiere: "Sculpture", classe: "Peinture 1", formateur: "martin.leroy", startsAt: paris(-1, 9), endsAt: paris(-1, 13), closed: true },
+    { cle: "paris-revisions", title: "Révisions", matiere: "Dessin", classe: "Illustration 1", formateur: "sophie.bernard", startsAt: paris(-2, 14), endsAt: paris(-2, 17, 45), closed: true },
     // À venir
     { cle: "paris-demain", title: "Couleur et lumière", matiere: "Peinture", classe: "Illustration 1", formateur: "sophie.bernard", startsAt: paris(1, 9), endsAt: paris(1, 13) },
   ];
@@ -248,10 +259,25 @@ async function main() {
       "noah.faure": "dessin",
       "chloe.girard": "absent",
     },
+    "paris-revisions": {
+      "lucas.moreau": "dessin",
+      "lola.petit": "dessin",
+      "hugo.lambert": "apprecie",
+      "ines.garcia": "dessin",
+      "jade.mercier": "dessin",
+      "maya.ben": "apprecie",
+      "theo.fournier": "absent",
+      "nina.roux": "dessin",
+      "sacha.martin": "dessin",
+      "lea.dubois": "apprecie",
+    },
   };
 
   for (const s of SEANCES.filter((x) => x.closed)) {
-    const etats = PASSE[s.cle] ?? {};
+    // Appel terminé : un inscrit sans état prévu est absent, comme après terminerAppel.
+    const inscrits = CLASSES.find((c) => c.name === s.classe)!.eleves.map((e) => e.username);
+    const etats: Record<string, Etat> = Object.fromEntries(inscrits.map((u) => [u, "absent" as Etat]));
+    Object.assign(etats, PASSE[s.cle]);
     const sessionId = id(s);
     const signedAt = new Date(s.startsAt.getTime() + 5 * 60 * 1000);
     const formateurId = users.get(s.formateur)!;
