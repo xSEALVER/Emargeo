@@ -32,11 +32,11 @@ Mot de passe de tous les comptes : `demo1234`.
 | `alex.durand` | SUPER_ADMIN | aucune |
 | `sophie.bernard` | FORMATEUR | Paris (Illustration 1, Animation 3D 2) |
 | `martin.leroy` | FORMATEUR | Lille (Peinture 1) |
-| `lucas.moreau`, `lola.petit`, `hugo.lambert`, `ines.garcia` | ETUDIANT | Paris, Illustration 1 (Lucas aussi en Animation 3D 2) |
-| `nina.roux` | ETUDIANT | Paris, mot de passe temporaire (EF-60) |
-| `theo.fournier`, `jade.mercier` | ETUDIANT | Paris, Animation 3D 2 |
+| `lucas.moreau`, `lola.petit`, `hugo.lambert`, `ines.garcia`, `maya.ben`, `sacha.martin`, `lea.dubois` | ETUDIANT | Paris, Illustration 1 (Lucas aussi en Animation 3D 2) |
+| `nina.roux` | ETUDIANT | Paris, Illustration 1, mot de passe temporaire (EF-60) |
+| `theo.fournier`, `jade.mercier` | ETUDIANT | Paris, Illustration 1 et Animation 3D 2 |
 | `emma.blanc`, `noah.faure`, `chloe.girard` | ETUDIANT | Lille, Peinture 1 |
 
-Séances, avec des identifiants lisibles (`sophie-bernard-illustration-1-dessin-2026-12-17-matin`) : une en cours par formateur, qui démarre au lancement et reste ouverte aux signatures 15 minutes ; trois d'hier, fermées, avec appel, présences, une signature réutilisée, une signature faite par le formateur et des signatures appréciées ; une demain à 9 h. Les séances de démo déjà créées restent en base pour préserver leurs liens ; les séances en cours et à venir définies par le seed repartent de zéro à chaque lancement où leur identifiant est identique.
+Séances, avec des identifiants lisibles (`sophie-bernard-illustration-1-dessin-2026-12-17-matin`) : une en cours par formateur (pour Sophie, « Into the Spider-Verse — croquis », Illustration 1 et ses 10 élèves, pour montrer les camarades), qui démarre au lancement et reste ouverte aux signatures 15 minutes ; trois d'hier et « Révisions » d'avant-hier après-midi (Sophie, Illustration 1), fermées, avec appel, présences, une signature réutilisée, une signature faite par le formateur et des signatures appréciées ; dans une séance fermée, tout inscrit sans état prévu est enregistré absent, donc aucun élève n'y reste « pas encore marqué » ; une demain à 9 h. Les séances de démo déjà créées restent en base pour préserver leurs liens ; les séances en cours et à venir définies par le seed repartent de zéro à chaque lancement où leur identifiant est identique.
 
 Le hachage utilise `bcryptjs` dans le seed, en attendant `lib/password.ts` (Eric).

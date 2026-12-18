@@ -113,7 +113,9 @@ export function Camarade({
       </span>
       <div className="animate-in fade-in zoom-in-50 duration-300">
         <div ref={silhouette} className="will-change-transform">
-          <Image src={`/camarades/${image}`} alt="" width={88} height={88} draggable={false} className="size-[88px] object-contain select-none" />
+          {/* unoptimized : l'optimiseur de Next demande l'image sans cookie, proxy.ts le renvoie
+              vers /connexion et l'image arrive vide. Les PNG font 150 px au plus, rien à optimiser. */}
+          <Image src={`/camarades/${image}`} alt="" width={88} height={88} unoptimized draggable={false} className="size-[88px] object-contain select-none" />
         </div>
       </div>
     </div>

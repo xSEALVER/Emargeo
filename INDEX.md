@@ -23,6 +23,7 @@
 | [public/camarades/](components/formateur/camarades/index.md) | Images des personnages (camarades) | Kandyss |
 | [prisma/](prisma/index.md) | Schéma, migrations, données de démonstration | Kandyss |
 | [tests/](tests/index.md) | Vitest et Playwright | selon la partie testée |
+| [scripts/](scripts/index.md) | Vidéo de démonstration du parcours élève (`npm run video`), rangée dans `public/video/` | Kandyss |
 | [.github/workflows/](.github/workflows/index.md) | CI | Eric |
 | [docs/](docs/index.md) | Contrat d'interface | à deux |
 

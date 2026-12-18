@@ -13,6 +13,7 @@
     "typecheck": "tsc --noEmit",
     "test": "node tests/support/run-vitest.mjs run",
     "test:e2e": "playwright test",
+    "video": "node scripts/video-parcours-eleve.mjs",
     "postinstall": "prisma generate"
   },
   "prisma": {
